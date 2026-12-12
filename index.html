@@ -151,6 +151,28 @@ details b{color:var(--text);font-weight:600}
 .terms{max-width:760px;color:var(--muted);font-size:15px;display:grid;gap:16px}
 .terms b{color:var(--text);font-weight:600}
 
+
+/* Reviews */
+.reviews{max-width:760px;margin:0 auto}
+.reviews-empty{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:44px 32px;text-align:center;color:var(--muted);font-size:15.5px}
+.review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:700px){.review-grid{grid-template-columns:1fr}}
+.review-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.review-card .stars{color:var(--xmas-gold);letter-spacing:3px;font-size:15px;margin-bottom:12px}
+.review-card p{color:var(--muted);font-size:15px}
+.review-card .who{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--faint)}
+.review-card .who b{color:var(--text);font-weight:600}
+.review-cta{text-align:center;margin-top:32px}
+.review-cta p{color:var(--faint);font-size:13.5px;margin-top:12px}
+.star-row{display:flex;gap:6px}
+.star-btn{background:var(--bg);border:1px solid var(--line2);border-radius:8px;color:var(--faint);font-size:20px;line-height:1;padding:9px 0;flex:1;cursor:pointer;font-family:inherit;transition:color .12s,border-color .12s}
+.star-btn:hover{border-color:rgba(255,255,255,.35)}
+.star-btn.sel{color:var(--xmas-gold);border-color:var(--xmas-gold-soft)}
+.review-done{text-align:center;padding:18px 0 6px}
+.review-done .big{font-size:30px;color:var(--accent);margin-bottom:10px}
+.review-done p{color:var(--muted);font-size:15px}
+.review-done a{color:var(--accent);font-weight:600}
+
 /* Footer */
 footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 40px}
 .foot{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap}
@@ -211,7 +233,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 40p
   <div class="wrap nav">
     <a class="brand" href="#top">Aspect<small>PvP Coaching</small></a>
     <nav class="nav-links">
-      <a href="#how">How it works</a><a href="#plans">Plans</a><a href="#membership">Membership</a><button type="button" class="linklike privacy-open">Privacy Policy</button><a href="#faq">FAQ</a>
+      <a href="#how">How it works</a><a href="#plans">Plans</a><a href="#membership">Membership</a><a href="#reviews">Reviews</a><button type="button" class="linklike privacy-open">Privacy Policy</button><a href="#faq">FAQ</a>
       <a class="btn btn-primary btn-sm" href="#plans">Book a session</a>
     </nav>
   </div>
@@ -359,6 +381,26 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 40p
     </div>
   </section>
 
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head center reveal"><div class="kicker">Reviews</div><h2>Student reviews</h2>
+      <p>Every review here comes from a verified purchase — we check the checkout email against Stripe before anything is posted.</p></div>
+      <div class="reviews reveal">
+        <!-- REVIEWS: add approved review cards inside .review-grid below, then remove .reviews-empty.
+             Card template:
+             <div class="review-card"><div class="stars">★★★★★</div><p>Review text.</p><div class="who"><b>Username</b> · 45 Minute Coaching + VOD Review · Verified purchase</div></div>
+        -->
+        <div class="review-grid" id="reviewGrid"></div>
+        <div class="reviews-empty">Reviews from verified students will appear here.</div>
+        <div class="review-cta">
+          <button type="button" class="btn btn-primary" id="leaveReviewBtn">Leave a review</button>
+          <p>Bought a session? Tell future students how it went.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="faq" class="alt">
     <div class="wrap">
       <div class="sec-head center reveal"><div class="kicker">FAQ</div><h2>Common questions</h2></div>
@@ -460,6 +502,68 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 40p
   </div>
 </div>
 
+
+<!-- Review modal -->
+<div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="reviewTitle">Leave a review</h3>
+      <button type="button" class="close-x" id="reviewClose" aria-label="Close">✕</button>
+    </div>
+    <p class="sub">Only verified purchases are published — we check your checkout email against Stripe before posting.</p>
+    <form id="reviewForm" novalidate>
+      <div class="form-error" id="reviewError"></div>
+      <div class="field">
+        <label for="r-name">Name / Minecraft username <span class="req">*</span></label>
+        <input id="r-name" name="name" type="text" autocomplete="off" placeholder="e.g. Steve">
+        <div class="hint">Shown with your review once it's verified.</div>
+      </div>
+      <div class="field">
+        <label id="r-rating-label">Your rating <span class="req">*</span></label>
+        <div class="star-row" role="radiogroup" aria-labelledby="r-rating-label">
+          <button type="button" class="star-btn" data-stars="1" role="radio" aria-checked="false" aria-label="1 star">★</button>
+          <button type="button" class="star-btn" data-stars="2" role="radio" aria-checked="false" aria-label="2 stars">★</button>
+          <button type="button" class="star-btn" data-stars="3" role="radio" aria-checked="false" aria-label="3 stars">★</button>
+          <button type="button" class="star-btn" data-stars="4" role="radio" aria-checked="false" aria-label="4 stars">★</button>
+          <button type="button" class="star-btn" data-stars="5" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="r-text">Your review <span class="req">*</span></label>
+        <textarea id="r-text" name="review" placeholder="How was the session? What improved?"></textarea>
+      </div>
+      <div class="field">
+        <label for="r-plan">Plan purchased <span class="req">*</span></label>
+        <select id="r-plan" name="plan">
+          <option value="">Select your plan</option>
+          <option>30 Minute PvP Coaching — $9</option>
+          <option>45 Minute PvP Coaching + VOD Review — $15</option>
+          <option>1 Hour PvP Coaching + VOD Review — $19</option>
+          <option>1.5 Hour PvP Coaching + VOD Review — $27</option>
+          <option>2 Hour PvP Coaching + VOD Review — $35</option>
+          <option>3 Hour PvP Coaching + VOD Review — $49</option>
+          <option>4 Hour PvP Coaching + VOD Review — $65</option>
+          <option>Fire Aspect Membership — $5/month</option>
+          <option>Bring a Friend (Member Add-on) — $7</option>
+          <option>Extra VOD Review (Member Add-on) — $5</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="r-email">Email used at checkout <span class="req">*</span></label>
+        <input id="r-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+        <div class="hint">Used only to verify your purchase in Stripe. Never published.</div>
+      </div>
+      <div class="field">
+        <label for="r-discord">Discord username</label>
+        <input id="r-discord" name="discord" type="text" autocomplete="off" placeholder="Optional">
+      </div>
+      <button type="submit" class="btn btn-primary" id="reviewSubmitBtn">Submit review</button>
+      <p class="fine">Reviews are checked against Stripe before posting, so yours may take a little while to appear.</p>
+    </form>
+    <div class="review-done" id="reviewDone" style="display:none"></div>
+  </div>
+</div>
+
 <!-- Cookie consent -->
 <div id="cookieBar" role="dialog" aria-label="Cookie consent">
   <h3>We value your privacy</h3>
@@ -480,6 +584,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 40p
     <div class="privacy-body">
       <p><b>What we collect.</b> When you book, we collect your Minecraft username, Discord username, preferred date and time, gamemode, and anything you write in the practice-notes box.</p>
       <p><b>How it's used.</b> Your booking details are sent to the coach's email via FormSubmit so your session can be scheduled and confirmed in Discord. We don't sell your data or use it for advertising.</p>
+      <p><b>Reviews.</b> If you submit a review, your name, star rating, review text, plan, checkout email, and optional Discord username are sent to the coach's email via FormSubmit. Reviews are published only after the checkout email is verified against a Stripe purchase. Your email is never published.</p>
       <p><b>Payments.</b> All payments are processed by Stripe. This site never sees or stores your card details.</p>
       <p><b>Cookies.</b> The only thing stored on your device is your cookie-consent choice (in localStorage). There are no tracking or advertising cookies.</p>
       <p><b>Your data, your call.</b> Want your booking details deleted? Message us in the <a href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener">Discord</a> or email <a href="mailto:linkerdontreply@gmail.com">linkerdontreply@gmail.com</a> and we'll remove them.</p>
@@ -549,6 +654,56 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 40p
       }).catch(function(){});
     }catch(_){}
     setTimeout(function(){window.location.href=currentLink;},600);
+  });
+})();
+
+// Review modal
+(function(){
+  var modal=document.getElementById('reviewModal'),form=document.getElementById('reviewForm'),
+      err=document.getElementById('reviewError'),done=document.getElementById('reviewDone'),rating=0;
+  var stars=document.querySelectorAll('.star-btn');
+  function paint(){stars.forEach(function(s){var n=+s.getAttribute('data-stars');
+    s.classList.toggle('sel',n<=rating);s.setAttribute('aria-checked',n===rating?'true':'false');});}
+  stars.forEach(function(s){s.addEventListener('click',function(){rating=+s.getAttribute('data-stars');paint();});});
+  function open(){form.style.display='';done.style.display='none';err.style.display='none';
+    modal.classList.add('open');document.body.style.overflow='hidden';
+    document.getElementById('r-name').focus();}
+  function close(){modal.classList.remove('open');document.body.style.overflow='';}
+  document.getElementById('leaveReviewBtn').addEventListener('click',open);
+  document.getElementById('reviewClose').addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var data={
+      name:document.getElementById('r-name').value.trim(),
+      rating:rating,
+      review:document.getElementById('r-text').value.trim(),
+      plan:document.getElementById('r-plan').value,
+      email:document.getElementById('r-email').value.trim(),
+      discord:document.getElementById('r-discord').value.trim(),
+      _subject:'New coaching review — '+rating+' stars'
+    };
+    var missing=[];
+    if(!data.name)missing.push('name / Minecraft username');
+    if(!data.rating)missing.push('star rating');
+    if(!data.review)missing.push('review text');
+    if(!data.plan)missing.push('plan purchased');
+    if(!data.email||data.email.indexOf('@')<1)missing.push('a valid checkout email');
+    if(missing.length){err.textContent='Please fill in: '+missing.join(', ')+'.';err.style.display='block';return;}
+    var btn=document.getElementById('reviewSubmitBtn');
+    btn.disabled=true;btn.textContent='Submitting…';
+    function showDone(html){form.style.display='none';done.innerHTML=html;done.style.display='block';}
+    fetch('https://formsubmit.co/ajax/linkerdontreply@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(data)
+    }).then(function(r){if(!r.ok)throw new Error('bad response');return r.json();})
+    .then(function(j){if(j&&j.success==='false')throw new Error('rejected');
+      showDone('<div class="big">✓</div><p>Thanks — your review will appear after we verify your purchase.</p>');
+    }).catch(function(){
+      showDone('<p>That didn\'t go through. No problem — send your review in a <a href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener">Discord</a> #support ticket with your confirmation screenshot instead, and we\'ll post it after verifying.</p>');
+    }).then(function(){btn.disabled=false;btn.textContent='Submit review';});
   });
 })();
 // Christmas Sale countdown — ends Jan 1, 2027 00:00 Central (CST = UTC-6)
