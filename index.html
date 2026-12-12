@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aspect PvP Coaching — Book a Session</title>
 <meta name="description" content="One-on-one Minecraft PvP coaching with Aspect. HT3 Sword, LT3 Crystal, HT4 Spear/Mace, HT4 UHC. Book a session, send your confirmation screenshot in Discord, and get scheduled.">
-<link rel="icon" href="avatar.png">
 <style>
 :root{--bg:#05080f;--bg2:#080d1a;--panel:#0b1222;--line:rgba(120,180,255,.14);--line2:rgba(120,180,255,.26);--text:#eaf1fb;--muted:#9db1cc;--faint:#6b7f9e;--teal:#2ee6d6;--teal-dim:rgba(46,230,214,.12);--gold:#f5b942;--radius:16px;--max:1120px}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -152,16 +151,47 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 40p
 .form-error{display:none;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.4);color:#fca5a5;border-radius:10px;padding:12px 16px;font-size:14px;margin-bottom:16px}
 .modal .btn{width:100%;padding:14px;font-size:16px}
 .modal .fine{color:var(--faint);font-size:12.5px;text-align:center;margin-top:14px}
+
+/* Christmas sale */
+.sale-bar{position:relative;z-index:2;background:linear-gradient(90deg,#7f1d1d,#991b1b 45%,#14532d);color:#fff;text-align:center;padding:11px 16px;font-size:14.5px;font-weight:600}
+.sale-bar .count{font-variant-numeric:tabular-nums;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:2px 10px;margin-left:10px;white-space:nowrap}
+@media(max-width:640px){.sale-bar{font-size:13.5px}.sale-bar .count{display:inline-block;margin:6px 0 0}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.55}
+.was{color:var(--faint);font-size:19px;font-weight:600;text-decoration:line-through;text-decoration-thickness:2px}
+.off-badge{align-self:center;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff;background:#b91c1c;border:1px solid rgba(255,255,255,.25);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.price-block{display:flex;flex-direction:column;gap:2px}
+.price-block .was{font-size:15px}
+.sale-note{color:#fca5a5;font-weight:600}
+.hero{background-image:linear-gradient(180deg,rgba(5,8,15,.82),rgba(5,8,15,.94)),url('banner.png');background-size:cover;background-position:center}
+.hero-card .banner{display:none}
+/* Cookie consent */
+#cookieBar{position:fixed;left:20px;bottom:20px;z-index:90;max-width:420px;background:rgba(11,18,34,.97);border:1px solid var(--line2);border-radius:16px;padding:20px 22px;box-shadow:0 24px 50px rgba(0,0,0,.55);display:none}
+#cookieBar.show{display:block}
+#cookieBar h3{font-size:16px;margin-bottom:6px}
+#cookieBar p{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+#cookieBar p a,#cookieBar p button.linklike{color:var(--teal);font-weight:600}
+.cookie-btns{display:flex;gap:10px}
+.cookie-btns .btn{flex:1;padding:10px 14px;font-size:14px}
+button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:0}
+.foot-links button.linklike{color:var(--muted);font-size:14.5px}
+.foot-links button.linklike:hover{color:var(--teal)}
+@media(max-width:560px){#cookieBar{left:12px;right:12px;bottom:76px;max-width:none}}
+/* Privacy modal */
+.privacy-body{color:var(--muted);font-size:14.5px;display:grid;gap:14px;margin-top:6px}
+.privacy-body b{color:var(--text)}
+.privacy-body a{color:var(--teal);font-weight:600}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <canvas id="souls" aria-hidden="true"></canvas>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="sale-bar">🎄 Christmas Sale — 25% off all coaching until Jan 1<span class="count" id="saleCountdown">Ends in …</span></div>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><img src="avatar.png" alt="Aspect" onerror="this.style.display='none'"><span>Aspect<small>PvP Coaching</small></span></a>
+    <a class="brand" href="#top"><span>Aspect<small>PvP Coaching</small></span></a>
     <nav class="nav-links">
-      <a href="#how">How it works</a><a href="#plans">Plans</a><a href="#membership">Membership</a><a href="#faq">FAQ</a>
+      <a href="#how">How it works</a><a href="#plans">Plans</a><a href="#membership">Membership</a><button type="button" class="linklike privacy-open">Privacy Policy</button><a href="#faq">FAQ</a>
       <a class="btn btn-primary btn-sm" href="#plans">Book a session</a>
     </nav>
   </div>
@@ -185,14 +215,13 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 40p
         </div>
       </div>
       <div class="hero-card">
-        <img class="banner" src="banner.png" alt="Aspect PvP Coaching" onerror="this.style.display='none'">
         <div class="hero-card-body">
           <div class="coach-row">
             <img src="avatar.png" alt="Aspect" onerror="this.style.display='none'">
             <div><b>Aspect</b><span>CallMeAspect_ · PvP Coach</span></div>
           </div>
           <p>Every session is live and personal: we review your VOD together, fix what's holding you back, and you leave with a clear plan to improve.</p>
-          <div class="avail"><span class="dot"></span> Booking open — weekdays after 3 PM Central, weekends flexible</div>
+          <div class="avail"><span class="dot"></span> Limited weekly slots — sessions run after school hours Central (weekdays after 3 PM, weekends flexible)</div>
         </div>
       </div>
     </div>
@@ -220,49 +249,50 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 40p
       <div class="sec-head center reveal">
         <div class="kicker">Sessions</div>
         <h2>Coaching plans</h2>
-        <p>Longer sessions cost less per hour and go deeper. Every plan from 45 minutes up includes a full VOD review.</p>
+        <p><span class="sale-note">Christmas Sale: 25% off until Jan 1.</span> Longer sessions cost less per hour and go deeper — the 4-hour plan is the best value. Every plan from 45 minutes up includes a full VOD review. Slots are limited each week, so book your time early.</p>
       </div>
       <div class="plans">
         <div class="plan reveal">
           <h3>30 Minute Session</h3><div class="dur">Quick tune-up</div>
-          <div class="price-row"><span class="price">$9</span><span class="per">one-time</span></div><div class="value-note"></div>
+          <div class="price-row"><span class="was">$12</span><span class="price">$9</span><span class="off-badge">25% OFF</span><span class="per">one-time</span></div><div class="value-note"></div>
           <ul><li>Live one-on-one coaching</li><li>Focus on one or two weak points</li><li>Clear drills to practice after</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="30 Minute PvP Coaching — $9" data-link="https://buy.stripe.com/9B6bJ02Mq2as7ZV5pPgYU04">Book 30 minutes</button>
         </div>
         <div class="plan featured reveal">
           <span class="tag">Most popular</span>
           <h3>45 Minute Session + VOD Review</h3><div class="dur">Lesson + your gameplay reviewed</div>
-          <div class="price-row"><span class="price">$15</span><span class="per">one-time</span></div><div class="value-note">Best first session</div>
+          <div class="price-row"><span class="was">$20</span><span class="price">$15</span><span class="off-badge">25% OFF</span><span class="per">one-time</span></div><div class="value-note">Best first session</div>
           <ul><li>Live one-on-one coaching</li><li>Full VOD review of your fights</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-primary book-btn" data-plan="45 Minute PvP Coaching + VOD Review — $15" data-link="https://buy.stripe.com/8x200iaeS16odkfbOdgYU05">Book 45 minutes</button>
         </div>
         <div class="plan reveal">
           <h3>1 Hour Session + VOD Review</h3><div class="dur">The full session</div>
-          <div class="price-row"><span class="price">$19</span><span class="per">one-time</span></div><div class="value-note">$19/hr — better value than 45 min</div>
+          <div class="price-row"><span class="was">$25</span><span class="price">$19</span><span class="off-badge">25% OFF</span><span class="per">one-time</span></div><div class="value-note">$19/hr — better value than 45 min</div>
           <ul><li>Live one-on-one coaching</li><li>Full VOD review of your fights</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="1 Hour PvP Coaching + VOD Review — $19" data-link="https://buy.stripe.com/fZu7sKgDgeXe2FBf0pgYU06">Book 1 hour</button>
         </div>
         <div class="plan reveal">
           <h3>1.5 Hour Session + VOD Review</h3><div class="dur">Deep dive</div>
-          <div class="price-row"><span class="price">$27</span><span class="per">one-time</span></div><div class="value-note">$18/hr</div>
+          <div class="price-row"><span class="was">$36</span><span class="price">$27</span><span class="off-badge">25% OFF</span><span class="per">one-time</span></div><div class="value-note">$18/hr</div>
           <ul><li>Extended live coaching</li><li>Full VOD review, multiple fights</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="1.5 Hour PvP Coaching + VOD Review — $27" data-link="https://buy.stripe.com/eVq9AS4UyaGYdkf2dDgYU07">Book 1.5 hours</button>
         </div>
         <div class="plan reveal">
           <h3>2 Hour Session + VOD Review</h3><div class="dur">Serious improvement block</div>
-          <div class="price-row"><span class="price">$35</span><span class="per">one-time</span></div><div class="value-note">$17.50/hr</div>
+          <div class="price-row"><span class="was">$47</span><span class="price">$35</span><span class="off-badge">25% OFF</span><span class="per">one-time</span></div><div class="value-note">$17.50/hr</div>
           <ul><li>Extended live coaching</li><li>Full VOD review, multiple fights</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="2 Hour PvP Coaching + VOD Review — $35" data-link="https://buy.stripe.com/fZu4gyaeS7uM6VR7xXgYU08">Book 2 hours</button>
         </div>
         <div class="plan reveal">
           <h3>3 Hour Session + VOD Review</h3><div class="dur">Full breakdown</div>
-          <div class="price-row"><span class="price">$49</span><span class="per">one-time</span></div><div class="value-note">≈ $16.33/hr</div>
+          <div class="price-row"><span class="was">$65</span><span class="price">$49</span><span class="off-badge">25% OFF</span><span class="per">one-time</span></div><div class="value-note">≈ $16.33/hr</div>
           <ul><li>Extended live coaching</li><li>Full VOD review, multiple fights</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="3 Hour PvP Coaching + VOD Review — $49" data-link="https://buy.stripe.com/dRm5kCbiW16ocgb9G5gYU09">Book 3 hours</button>
         </div>
         <div class="plan reveal">
+          <span class="tag">Best value</span>
           <h3>4 Hour Session + VOD Review</h3><div class="dur">Maximum value</div>
-          <div class="price-row"><span class="price">$65</span><span class="per">one-time</span></div><div class="value-note">$16.25/hr — lowest rate</div>
+          <div class="price-row"><span class="was">$87</span><span class="price">$65</span><span class="off-badge">25% OFF</span><span class="per">one-time</span></div><div class="value-note">$16.25/hr — lowest rate</div>
           <ul><li>Extended live coaching</li><li>Full VOD review, multiple fights</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="4 Hour PvP Coaching + VOD Review — $65" data-link="https://buy.stripe.com/bJe9AS2Mq4iAgwr2dDgYU0a">Book 4 hours</button>
         </div>
@@ -282,9 +312,9 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 40p
         <div class="member-main reveal">
           <span class="tag">Monthly membership</span>
           <h3>Fire Aspect</h3>
-          <div class="price-row"><span class="price">$5</span><span class="per">/ month · cancel anytime</span></div>
+          <div class="price-row"><span class="was">$7</span><span class="price">$5</span><span class="off-badge">25% OFF</span><span class="per">/ month · cancel anytime</span></div>
           <ul>
-            <li><b>5% off all coaching sessions</b> — member code shared in Discord</li>
+            <li><b>5% off all coaching sessions</b> — member code shared in Discord, and it stacks on top of the Christmas Sale price</li>
             <li><b>Bring a Friend</b> access — add a friend to your session</li>
             <li>Monthly Donators role in the Discord</li>
             <li>Priority scheduling</li>
@@ -297,13 +327,13 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 40p
             <span class="tag">Member add-on</span>
             <h3>Bring a Friend</h3>
             <p>Add a friend to your coaching session so you can both learn in the same lesson. Members only.</p>
-            <div class="row"><span class="price">$7</span><a class="btn btn-ghost btn-sm" href="https://buy.stripe.com/eVq28q86KdTa6VR9G5gYU0c" target="_blank" rel="noopener">Add to session</a></div>
+            <div class="row"><span class="price-block"><span class="was">$9</span><span><span class="price">$7</span> <span class="off-badge">25% OFF</span></span></span><a class="btn btn-ghost btn-sm" href="https://buy.stripe.com/eVq28q86KdTa6VR9G5gYU0c" target="_blank" rel="noopener">Add to session</a></div>
           </div>
           <div class="addon reveal">
             <span class="tag">Member add-on</span>
             <h3>Extra VOD Review</h3>
             <p>Send another VOD and get a detailed breakdown of what to fix, on top of your session. Members only.</p>
-            <div class="row"><span class="price">$5</span><a class="btn btn-ghost btn-sm" href="https://buy.stripe.com/fZu9AS1ImaGYeojaK9gYU0d" target="_blank" rel="noopener">Add VOD review</a></div>
+            <div class="row"><span class="price-block"><span class="was">$7</span><span><span class="price">$5</span> <span class="off-badge">25% OFF</span></span></span><a class="btn btn-ghost btn-sm" href="https://buy.stripe.com/fZu9AS1ImaGYeojaK9gYU0d" target="_blank" rel="noopener">Add VOD review</a></div>
           </div>
         </div>
       </div>
@@ -321,6 +351,8 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 40p
         <details class="reveal"><summary>What version and kits do you coach?</summary><p>Modern PvP (1.21.1+) — Sword, Crystal, Spear/Mace, and UHC. Aspect is ranked HT3 Sword, LT3 Crystal, HT4 Spear/Mace, and HT4 UHC.</p></details>
         <details class="reveal"><summary>I'm a beginner. Is this for me?</summary><p>Yes. Sessions are built around your level, whether you're learning the basics or pushing for a higher tier.</p></details>
         <details class="reveal"><summary>How does the member discount work?</summary><p>Fire Aspect members get 5% off coaching with a member code shared in Discord. Enter it at Stripe checkout — promo codes are accepted on every plan.</p></details>
+        <details class="reveal"><summary>When does the Christmas Sale end?</summary><p>The 25% off Christmas Sale runs until <b>January 1, 2027 at midnight Central Time</b>. Prices go back up after that. Fire Aspect members can still stack their extra 5% member code on top of the sale price.</p></details>
+        <details class="reveal"><summary>How many slots are there each week?</summary><p>Sessions run after school hours Central Time, so weekly slots are limited. Booking earlier gives you the best choice of times — your slot is confirmed once your confirmation screenshot is received in Discord.</p></details>
         <details class="reveal"><summary>Can I cancel the membership?</summary><p>Yes, anytime. The Fire Aspect membership renews monthly until you cancel, and you keep your perks until the end of the paid month.</p></details>
       </div>
     </div>
@@ -345,7 +377,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 40p
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="#top"><img src="avatar.png" alt="Aspect" onerror="this.style.display='none'"><span>Aspect<small>PvP Coaching</small></span></a>
+        <a class="brand" href="#top"><span>Aspect<small>PvP Coaching</small></span></a>
         <p>One-on-one Minecraft PvP coaching. Book a plan, send your confirmation screenshot in Discord, and get scheduled.</p>
       </div>
       <nav class="foot-links">
@@ -405,6 +437,35 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 40p
       <button type="submit" class="btn btn-primary" id="continueBtn">Continue to payment</button>
       <p class="fine">Next step: secure Stripe checkout. After paying, screenshot your confirmation and send it in a Discord #support ticket to lock in your session.</p>
     </form>
+  </div>
+</div>
+
+
+<!-- Cookie consent -->
+<div id="cookieBar" role="dialog" aria-label="Cookie consent">
+  <h3>We value your privacy</h3>
+  <p>We only store your cookie choice on this device — no tracking or advertising cookies. See our <button type="button" class="linklike privacy-open">Privacy Policy</button>.</p>
+  <div class="cookie-btns">
+    <button type="button" class="btn btn-primary" id="cookieAccept">Accept</button>
+    <button type="button" class="btn btn-ghost" id="cookieDecline">Decline</button>
+  </div>
+</div>
+
+<!-- Privacy policy modal -->
+<div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="privacyTitle">Privacy Policy</h3>
+      <button type="button" class="close-x" id="privacyClose" aria-label="Close">✕</button>
+    </div>
+    <div class="privacy-body">
+      <p><b>What we collect.</b> When you book, we collect your Minecraft username, Discord username, preferred date and time, gamemode, and anything you write in the practice-notes box.</p>
+      <p><b>How it's used.</b> Your booking details are sent to the coach's email via FormSubmit so your session can be scheduled and confirmed in Discord. We don't sell your data or use it for advertising.</p>
+      <p><b>Payments.</b> All payments are processed by Stripe. This site never sees or stores your card details.</p>
+      <p><b>Cookies.</b> The only thing stored on your device is your cookie-consent choice (in localStorage). There are no tracking or advertising cookies.</p>
+      <p><b>Your data, your call.</b> Want your booking details deleted? Message us in the <a href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener">Discord</a> or email <a href="mailto:linkerdontreply@gmail.com">linkerdontreply@gmail.com</a> and we'll remove them.</p>
+      <p><b>Contact.</b> Questions about privacy: Discord #support ticket or linkerdontreply@gmail.com.</p>
+    </div>
   </div>
 </div>
 
@@ -491,6 +552,57 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 40p
     }catch(_){}
     setTimeout(function(){window.location.href=currentLink;},600);
   });
+})();
+
+// Christmas Sale countdown — ends Jan 1, 2027 00:00 Central (CST = UTC-6)
+(function(){
+  var el=document.getElementById('saleCountdown');
+  var end=Date.UTC(2027,0,1,6,0,0);
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var ms=end-Date.now();
+    if(ms<=0){el.textContent='Sale ended';return;}
+    var s=Math.floor(ms/1000),d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60;
+    el.textContent='Ends in '+d+'d '+pad(hh)+'h '+pad(mm)+'m '+pad(ss)+'s';
+    setTimeout(tick,1000);
+  }
+  tick();
+})();
+// Subtle snow (restrained, respects reduced motion)
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,ps=[];
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight;}
+  size();addEventListener('resize',size);
+  var N=Math.min(70,Math.floor(innerWidth/22));
+  for(var i=0;i<N;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.8,s:Math.random()*.7+.3,drift:Math.random()*Math.PI*2,a:Math.random()*.55+.2});
+  function tick(){
+    x.clearRect(0,0,W,H);x.fillStyle='#fff';
+    for(var i=0;i<ps.length;i++){var p=ps[i];p.y+=p.s;p.drift+=.01;p.x+=Math.sin(p.drift)*.4;
+      if(p.y>H+6){p.y=-6;p.x=Math.random()*W;}
+      x.globalAlpha=p.a;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
+    x.globalAlpha=1;requestAnimationFrame(tick);
+  }
+  tick();
+})();
+// Cookie consent (remembers choice in localStorage)
+(function(){
+  var bar=document.getElementById('cookieBar'),choice=null;
+  try{choice=localStorage.getItem('cookieConsent');}catch(_){}
+  if(!choice)bar.classList.add('show');
+  function set(v){try{localStorage.setItem('cookieConsent',v);}catch(_){}bar.classList.remove('show');}
+  document.getElementById('cookieAccept').addEventListener('click',function(){set('accepted');});
+  document.getElementById('cookieDecline').addEventListener('click',function(){set('declined');});
+})();
+// Privacy policy modal
+(function(){
+  var modal=document.getElementById('privacyModal');
+  function open(){modal.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){modal.classList.remove('open');document.body.style.overflow='';}
+  document.querySelectorAll('.privacy-open').forEach(function(b){b.addEventListener('click',open);});
+  document.getElementById('privacyClose').addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 // Ambient music toggle (WebAudio, off by default)
 (function(){
