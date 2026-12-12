@@ -6,190 +6,206 @@
 <title>Aspect PvP Coaching — Book a Session</title>
 <meta name="description" content="One-on-one Minecraft PvP coaching with Aspect. HT3 Sword, LT3 Crystal, HT4 Spear/Mace, HT4 UHC. Book a session, send your confirmation screenshot in Discord, and get scheduled.">
 <style>
-:root{--bg:#05080f;--bg2:#080d1a;--panel:#0b1222;--line:rgba(120,180,255,.14);--line2:rgba(120,180,255,.26);--text:#eaf1fb;--muted:#9db1cc;--faint:#6b7f9e;--teal:#2ee6d6;--teal-dim:rgba(46,230,214,.12);--gold:#f5b942;--radius:16px;--max:1120px}
+:root{
+  --bg:#0a0f1a;--bg2:#0c1220;--panel:#0e1524;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+  --text:#f4f6fa;--muted:#a7b0c0;--faint:#6e7a8d;
+  --accent:#2dd4bf;--accent-ink:#06231f;
+  --radius:10px;--max:1080px;
+}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-#souls{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5}
-main,header,footer{position:relative;z-index:1}
-header{position:sticky;top:0;z-index:50;background:rgba(5,8,15,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700}
-.brand img{width:36px;height:36px;border-radius:10px;object-fit:cover;border:1px solid var(--line2)}
-.brand small{display:block;font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.nav-links{display:flex;align-items:center;gap:28px;font-size:14.5px;color:var(--muted)}
-.nav-links a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:10px;font-weight:600;font-size:15px;font-family:inherit;border:1px solid transparent;cursor:pointer;transition:transform .15s,border-color .15s,color .15s;white-space:nowrap}
-.btn-primary{background:linear-gradient(135deg,#0ea5b7,#2563eb);color:#fff}
-.btn-primary:hover{transform:translateY(-1px)}
+::selection{background:rgba(45,212,191,.3)}
+
+/* Sale bar */
+.sale-bar{background:#070b13;border-bottom:1px solid var(--line);color:var(--muted);text-align:center;padding:9px 16px;font-size:13px;letter-spacing:.02em}
+.sale-bar b{color:var(--text);font-weight:600}
+.sale-bar .count{color:var(--accent);font-variant-numeric:tabular-nums;margin-left:10px;white-space:nowrap}
+@media(max-width:640px){.sale-bar .count{display:block;margin:2px 0 0}}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(10,15,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.brand small{display:block;font-weight:500;color:var(--faint);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--muted)}
+.nav-links a:hover,.nav-links button.linklike:hover{color:var(--text)}
+button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:0;color:inherit}
+@media(max-width:820px){.nav-links a:not(.btn),.nav-links button.linklike{display:none}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;border-radius:8px;font-weight:600;font-size:15px;font-family:inherit;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:#5eead4}
 .btn-ghost{background:transparent;border-color:var(--line2);color:var(--text)}
-.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
-.btn-sm{padding:9px 18px;font-size:14px}
-@media(max-width:760px){.nav-links a:not(.btn){display:none}}
-.hero{padding:76px 0 64px;background:radial-gradient(900px 420px at 50% -80px,rgba(37,99,235,.28),transparent 65%),radial-gradient(600px 300px at 85% 10%,rgba(46,230,214,.1),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}}
-.eyebrow{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(46,230,214,.35);background:var(--teal-dim);padding:6px 14px;border-radius:999px;margin-bottom:22px}
-h1{font-size:clamp(36px,5.4vw,58px);line-height:1.08;letter-spacing:-.02em;font-weight:800}
-h1 .accent{background:linear-gradient(90deg,var(--teal),#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{margin:20px 0 30px;font-size:18px;color:var(--muted);max-width:34em}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-.ranks{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
-.rank{border:1px solid var(--line);background:rgba(11,18,34,.7);border-radius:12px;padding:10px 16px}
-.rank b{display:block;font-size:16px;color:var(--teal)}
-.rank span{font-size:12px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
-.hero-card{border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:var(--panel);box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.hero-card .banner{aspect-ratio:16/8;object-fit:cover;width:100%}
-.hero-card-body{padding:22px 24px 24px}
-.coach-row{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.coach-row img{width:52px;height:52px;border-radius:14px;object-fit:cover;border:1px solid var(--line2)}
-.coach-row b{font-size:17px;display:block;line-height:1.3}
-.coach-row span{color:var(--muted);font-size:13.5px}
-.hero-card-body p{color:var(--muted);font-size:14.5px}
-.avail{display:flex;align-items:center;gap:9px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-.dot{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.15);flex:none}
-section{padding:80px 0}
+.btn-ghost:hover{border-color:rgba(255,255,255,.35)}
+.btn-sm{padding:8px 16px;font-size:14px}
+
+/* Hero */
+.hero{border-bottom:1px solid var(--line);background-image:linear-gradient(180deg,rgba(10,15,26,.88),rgba(10,15,26,.96)),url('banner.png');background-size:cover;background-position:center;padding:88px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero{padding:60px 0 52px}}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.1;letter-spacing:-.025em;font-weight:700}
+.lede{margin:20px 0 32px;font-size:17px;color:var(--muted);max-width:33em}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.ranks{display:flex;flex-wrap:wrap;margin-top:48px;border-top:1px solid var(--line)}
+.rank{padding:16px 28px 0 0;margin-right:28px}
+.rank b{display:block;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.rank span{font-size:11px;color:var(--faint);letter-spacing:.14em;text-transform:uppercase}
+.coach-card{border:1px solid var(--line);border-radius:var(--radius);background:rgba(14,21,36,.85);padding:26px}
+.coach-row{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.coach-row img{width:48px;height:48px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
+.coach-row b{font-size:16px;display:block;line-height:1.3}
+.coach-row span{color:var(--faint);font-size:13px}
+.coach-card p{color:var(--muted);font-size:14.5px}
+.avail{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;margin-top:7px}
+
+/* Sections */
+section{padding:84px 0}
 section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sec-head{max-width:640px;margin-bottom:44px}
+@media(max-width:700px){section{padding:60px 0}}
+.sec-head{max-width:620px;margin-bottom:48px}
 .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.kicker{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
-h2{font-size:clamp(28px,3.6vw,38px);letter-spacing:-.015em;line-height:1.15;font-weight:800}
-.sec-head p{color:var(--muted);margin-top:14px;font-size:16.5px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kicker{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h2{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.02em;line-height:1.15;font-weight:700}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:16px}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:540px){.steps{grid-template-columns:1fr}}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px}
-.step .num{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;color:var(--teal);background:var(--teal-dim);border:1px solid rgba(46,230,214,.3);margin-bottom:16px}
-.step h3{font-size:16.5px;margin-bottom:8px}
+.step{padding:28px 26px;background:var(--panel)}
+.step+.step{border-left:1px solid var(--line)}
+@media(max-width:900px){.step:nth-child(3){border-left:none}.step:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:540px){.step+.step{border-left:none;border-top:1px solid var(--line)}}
+.step .num{font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--faint);margin-bottom:18px}
+.step h3{font-size:16px;font-weight:600;margin-bottom:8px;letter-spacing:-.01em}
 .step p{color:var(--muted);font-size:14.5px}
-.step p b{color:var(--text)}
-.notice{margin-top:22px;display:flex;gap:14px;align-items:flex-start;background:rgba(245,185,66,.07);border:1px solid rgba(245,185,66,.35);border-radius:var(--radius);padding:18px 22px;font-size:15px;color:#f3ddae}
-.notice b{color:var(--gold)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step p b{color:var(--text);font-weight:600}
+.step a{color:var(--accent);font-weight:600}
+.notice{margin-top:20px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:18px 22px;font-size:15px;color:var(--muted);background:var(--panel)}
+.notice b{color:var(--text);font-weight:600}
+
+/* Plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:960px){.plans{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.plans{grid-template-columns:1fr}}
-.plan{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;display:flex;flex-direction:column;transition:border-color .18s,transform .18s}
-.plan:hover{border-color:var(--line2);transform:translateY(-3px)}
-.plan.featured{border-color:rgba(46,230,214,.55);background:linear-gradient(180deg,rgba(46,230,214,.07),var(--panel) 55%)}
-.tag{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);background:var(--teal-dim);border:1px solid rgba(46,230,214,.3);padding:4px 11px;border-radius:999px;margin-bottom:16px}
-.plan h3{font-size:18px;line-height:1.35}
-.dur{color:var(--faint);font-size:13.5px;margin-top:3px}
-.price-row{display:flex;align-items:baseline;gap:10px;margin:18px 0 4px}
-.price{font-size:36px;font-weight:800;letter-spacing:-.02em}
-.per{color:var(--faint);font-size:13.5px}
-.value-note{color:var(--teal);font-size:13.5px;font-weight:600;min-height:20px}
-.plan ul{list-style:none;margin:18px 0 26px;display:grid;gap:10px;color:var(--muted);font-size:14.5px;flex:1}
-.plan ul li{padding-left:24px;position:relative}
-.plan ul li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;display:flex;flex-direction:column;transition:border-color .15s}
+.plan:hover{border-color:var(--line2)}
+.plan.featured{border-color:var(--accent)}
+.tag{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.plan h3{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
+.dur{color:var(--faint);font-size:13.5px;margin-top:4px}
+.price-row{display:flex;align-items:baseline;gap:10px;margin:22px 0 4px;flex-wrap:wrap}
+.was{color:var(--faint);font-size:16px;font-weight:500;text-decoration:line-through}
+.price{font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1}
+.off-badge{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(45,212,191,.4);padding:2px 8px;border-radius:999px;white-space:nowrap;align-self:center}
+.per{color:var(--faint);font-size:13px}
+.value-note{color:var(--muted);font-size:13.5px;min-height:20px}
+.plan ul{list-style:none;margin:20px 0 28px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:10px;color:var(--muted);font-size:14.5px;flex:1}
+.plan ul li{padding-left:20px;position:relative}
+.plan ul li::before{content:"—";position:absolute;left:0;color:var(--faint)}
 .plan .btn{width:100%}
-.plan-note{text-align:center;color:var(--muted);font-size:14.5px;margin-top:28px}
-.plan-note b{color:var(--text)}
-.member-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.plan-note{text-align:center;color:var(--muted);font-size:14.5px;margin-top:32px}
+.plan-note b{color:var(--text);font-weight:600}
+.sale-note{color:var(--text);font-weight:600}
+
+/* Membership */
+.member-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
 @media(max-width:860px){.member-grid{grid-template-columns:1fr}}
-.member-main{background:linear-gradient(150deg,rgba(245,185,66,.13),var(--panel) 60%);border:1px solid rgba(245,185,66,.45);border-radius:20px;padding:36px 34px}
-.member-main .tag{color:var(--gold);background:rgba(245,185,66,.12);border-color:rgba(245,185,66,.4)}
-.member-main h3{font-size:26px}
-.member-main ul{list-style:none;margin:20px 0 28px;display:grid;gap:11px;color:var(--muted);font-size:15px}
-.member-main ul li{padding-left:24px;position:relative}
-.member-main ul li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
-.member-main ul b{color:var(--text)}
-.addons{display:grid;gap:18px}
-.addon{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
-.addon .tag{color:var(--gold);background:rgba(245,185,66,.1);border-color:rgba(245,185,66,.35)}
-.addon h3{font-size:18px}
-.addon p{color:var(--muted);font-size:14.5px;margin:8px 0 18px;flex:1}
+.member-main{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:34px 32px}
+.member-main h3{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.member-main ul{list-style:none;margin:22px 0 30px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:11px;color:var(--muted);font-size:15px}
+.member-main ul li{padding-left:20px;position:relative}
+.member-main ul li::before{content:"—";position:absolute;left:0;color:var(--faint)}
+.member-main ul b{color:var(--text);font-weight:600}
+.addons{display:grid;gap:16px}
+.addon{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;display:flex;flex-direction:column}
+.addon h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.addon p{color:var(--muted);font-size:14.5px;margin:8px 0 20px;flex:1}
 .addon .row{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.addon .price{font-size:28px}
-.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
-details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
-summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.addon .price{font-size:26px}
+.price-block{display:flex;flex-direction:column;gap:3px}
+.price-block .was{font-size:14px}
+
+/* FAQ / terms */
+.faq{max-width:760px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:20px 2px}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--teal);font-size:20px;line-height:1}
+summary::after{content:"+";color:var(--faint);font-size:18px;line-height:1.2;font-weight:400}
 details[open] summary::after{content:"–"}
-details p{color:var(--muted);margin-top:12px;font-size:15px}
-details b{color:var(--text)}
-.terms{max-width:780px;margin:0 auto;color:var(--muted);font-size:15px;display:grid;gap:14px}
-.terms b{color:var(--text)}
-footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 40px}
-.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.foot p{color:var(--faint);font-size:14px;max-width:36em;margin-top:12px}
-.foot-links{display:flex;gap:26px;font-size:14.5px;color:var(--muted);align-items:flex-start;flex-wrap:wrap}
-.foot-links a:hover{color:var(--teal)}
-.copy{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-#musicBtn{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:9px;background:rgba(11,18,34,.92);border:1px solid var(--line2);color:var(--text);padding:11px 18px;border-radius:999px;font:600 14px inherit;cursor:pointer;backdrop-filter:blur(10px)}
-#musicBtn:hover{border-color:var(--teal)}
-.eq{display:inline-flex;align-items:flex-end;gap:2.5px;height:14px}
-.eq i{width:3px;background:var(--teal);border-radius:2px;height:5px}
-#musicBtn.on .eq i{animation:eq .9s ease-in-out infinite alternate}
-#musicBtn.on .eq i:nth-child(2){animation-delay:.25s}
-#musicBtn.on .eq i:nth-child(3){animation-delay:.5s}
-@keyframes eq{from{height:4px}to{height:14px}}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
-.reveal.in{opacity:1;transform:none}
-/* Booking modal */
-.modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(2,4,10,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+details p{color:var(--muted);margin-top:10px;font-size:15px;max-width:62em}
+details b{color:var(--text);font-weight:600}
+.terms{max-width:760px;color:var(--muted);font-size:15px;display:grid;gap:16px}
+.terms b{color:var(--text);font-weight:600}
+
+/* Footer */
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 40px}
+.foot{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap}
+.foot p{color:var(--faint);font-size:14px;max-width:34em;margin-top:14px}
+.foot-links{display:flex;gap:24px;font-size:14px;color:var(--muted);align-items:flex-start;flex-wrap:wrap}
+.foot-links a:hover,.foot-links button.linklike:hover{color:var(--text)}
+#musicBtn{color:var(--muted);font-size:14px}
+#musicBtn .state{color:var(--faint)}
+#musicBtn.on .state{color:var(--accent)}
+.copy{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* Reveal — fade only */
+.reveal{opacity:0;transition:opacity .5s ease}
+.reveal.in{opacity:1}
+
+/* Modals */
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(4,7,13,.78);display:none;align-items:center;justify-content:center;padding:20px}
 .modal-backdrop.open{display:flex}
-.modal{background:var(--panel);border:1px solid var(--line2);border-radius:20px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:32px;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.modal{background:var(--panel);border:1px solid var(--line2);border-radius:12px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:32px}
 .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:6px}
-.modal h3{font-size:22px;letter-spacing:-.01em}
-.modal .sub{color:var(--muted);font-size:14.5px;margin-bottom:24px}
-.modal .sub b{color:var(--teal)}
-.close-x{background:none;border:1px solid var(--line);color:var(--muted);width:34px;height:34px;border-radius:9px;font-size:16px;cursor:pointer;flex:none}
+.modal h3{font-size:20px;font-weight:700;letter-spacing:-.015em}
+.modal .sub{color:var(--muted);font-size:14.5px;margin-bottom:26px}
+.modal .sub b{color:var(--text);font-weight:600}
+.close-x{background:none;border:1px solid var(--line);color:var(--muted);width:32px;height:32px;border-radius:8px;font-size:14px;cursor:pointer;flex:none}
 .close-x:hover{color:var(--text);border-color:var(--line2)}
 .field{margin-bottom:16px}
-.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px}
-.field label .req{color:var(--teal)}
-.field input,.field select,.field textarea{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:12px 14px;font:400 15px inherit;color-scheme:dark}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal)}
+.field label{display:block;font-size:13px;font-weight:600;letter-spacing:.02em;margin-bottom:7px}
+.field label .req{color:var(--accent)}
+.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:8px;color:var(--text);padding:11px 13px;font:400 15px inherit;color-scheme:dark}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
 .field textarea{resize:vertical;min-height:76px}
 .field .hint{color:var(--faint);font-size:12.5px;margin-top:6px}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:480px){.field-row{grid-template-columns:1fr}.modal{padding:24px}}
-.form-error{display:none;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.4);color:#fca5a5;border-radius:10px;padding:12px 16px;font-size:14px;margin-bottom:16px}
-.modal .btn{width:100%;padding:14px;font-size:16px}
+.form-error{display:none;border:1px solid rgba(248,113,113,.45);color:#fca5a5;border-radius:8px;padding:12px 16px;font-size:14px;margin-bottom:16px}
+.modal .btn{width:100%;padding:13px;font-size:15.5px}
 .modal .fine{color:var(--faint);font-size:12.5px;text-align:center;margin-top:14px}
+.privacy-body{color:var(--muted);font-size:14.5px;display:grid;gap:14px;margin-top:8px}
+.privacy-body b{color:var(--text);font-weight:600}
+.privacy-body a{color:var(--accent)}
 
-/* Christmas sale */
-.sale-bar{position:relative;z-index:2;background:linear-gradient(90deg,#7f1d1d,#991b1b 45%,#14532d);color:#fff;text-align:center;padding:11px 16px;font-size:14.5px;font-weight:600}
-.sale-bar .count{font-variant-numeric:tabular-nums;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:2px 10px;margin-left:10px;white-space:nowrap}
-@media(max-width:640px){.sale-bar{font-size:13.5px}.sale-bar .count{display:inline-block;margin:6px 0 0}}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.55}
-.was{color:var(--faint);font-size:19px;font-weight:600;text-decoration:line-through;text-decoration-thickness:2px}
-.off-badge{align-self:center;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff;background:#b91c1c;border:1px solid rgba(255,255,255,.25);padding:3px 9px;border-radius:999px;white-space:nowrap}
-.price-block{display:flex;flex-direction:column;gap:2px}
-.price-block .was{font-size:15px}
-.sale-note{color:#fca5a5;font-weight:600}
-.hero{background-image:linear-gradient(180deg,rgba(5,8,15,.82),rgba(5,8,15,.94)),url('banner.png');background-size:cover;background-position:center}
-.hero-card .banner{display:none}
 /* Cookie consent */
-#cookieBar{position:fixed;left:20px;bottom:20px;z-index:90;max-width:420px;background:rgba(11,18,34,.97);border:1px solid var(--line2);border-radius:16px;padding:20px 22px;box-shadow:0 24px 50px rgba(0,0,0,.55);display:none}
+#cookieBar{position:fixed;left:20px;bottom:20px;z-index:90;max-width:400px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:22px;display:none}
 #cookieBar.show{display:block}
-#cookieBar h3{font-size:16px;margin-bottom:6px}
-#cookieBar p{color:var(--muted);font-size:13.5px;margin-bottom:16px}
-#cookieBar p a,#cookieBar p button.linklike{color:var(--teal);font-weight:600}
+#cookieBar h3{font-size:15px;font-weight:600;margin-bottom:6px}
+#cookieBar p{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+#cookieBar p button.linklike{color:var(--accent)}
 .cookie-btns{display:flex;gap:10px}
 .cookie-btns .btn{flex:1;padding:10px 14px;font-size:14px}
-button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:0}
-.foot-links button.linklike{color:var(--muted);font-size:14.5px}
-.foot-links button.linklike:hover{color:var(--teal)}
-@media(max-width:560px){#cookieBar{left:12px;right:12px;bottom:76px;max-width:none}}
-/* Privacy modal */
-.privacy-body{color:var(--muted);font-size:14.5px;display:grid;gap:14px;margin-top:6px}
-.privacy-body b{color:var(--text)}
-.privacy-body a{color:var(--teal);font-weight:600}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:560px){#cookieBar{left:12px;right:12px;bottom:12px;max-width:none}}
+
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<canvas id="souls" aria-hidden="true"></canvas>
-<canvas id="snow" aria-hidden="true"></canvas>
-<div class="sale-bar">🎄 Christmas Sale — 25% off all coaching until Jan 1<span class="count" id="saleCountdown">Ends in …</span></div>
+<div class="sale-bar"><b>Christmas Sale</b> — 25% off all coaching until Jan 1<span class="count" id="saleCountdown">Ends in …</span></div>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><span>Aspect<small>PvP Coaching</small></span></a>
+    <a class="brand" href="#top">Aspect<small>PvP Coaching</small></a>
     <nav class="nav-links">
       <a href="#how">How it works</a><a href="#plans">Plans</a><a href="#membership">Membership</a><button type="button" class="linklike privacy-open">Privacy Policy</button><a href="#faq">FAQ</a>
       <a class="btn btn-primary btn-sm" href="#plans">Book a session</a>
@@ -200,8 +216,8 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Minecraft PvP Coaching</span>
-        <h1>Get coached by a <span class="accent">ranked PvP player.</span></h1>
+        <div class="eyebrow">Minecraft PvP Coaching</div>
+        <h1>Get coached by a ranked PvP player.</h1>
         <p class="lede">One-on-one sessions built around your gameplay — mechanics, game sense, and the decisions costing you fights. Pick a plan, choose your time, and send your confirmation screenshot in Discord to lock it in.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#plans">Book a session</a>
@@ -214,15 +230,13 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
           <div class="rank"><b>HT4</b><span>UHC</span></div>
         </div>
       </div>
-      <div class="hero-card">
-        <div class="hero-card-body">
-          <div class="coach-row">
-            <img src="avatar.png" alt="Aspect" onerror="this.style.display='none'">
-            <div><b>Aspect</b><span>CallMeAspect_ · PvP Coach</span></div>
-          </div>
-          <p>Every session is live and personal: we review your VOD together, fix what's holding you back, and you leave with a clear plan to improve.</p>
-          <div class="avail"><span class="dot"></span> Limited weekly slots — sessions run after school hours Central (weekdays after 3 PM, weekends flexible)</div>
+      <div class="coach-card">
+        <div class="coach-row">
+          <img src="avatar.png" alt="Aspect" onerror="this.style.display='none'">
+          <div><b>Aspect</b><span>CallMeAspect_ · PvP Coach</span></div>
         </div>
+        <p>Every session is live and personal: we review your VOD together, fix what's holding you back, and you leave with a clear plan to improve.</p>
+        <div class="avail"><span class="dot"></span><span>Limited weekly slots — sessions run after school hours Central (weekdays after 3 PM, weekends flexible)</span></div>
       </div>
     </div>
   </div>
@@ -234,13 +248,13 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
         <h2>How booking works</h2>
         <p>Four steps, no back-and-forth. Your confirmation screenshot is what gets your session on the schedule.</p>
       </div>
-      <div class="steps">
-        <div class="step reveal"><div class="num">1</div><h3>Pick a plan &amp; pay</h3><p>Choose a session, tell us your preferred date and time, then check out securely with Stripe. Promo codes accepted.</p></div>
-        <div class="step reveal"><div class="num">2</div><h3>Screenshot your confirmation</h3><p>After checkout, <b>screenshot your Stripe confirmation</b> — that's your proof of purchase.</p></div>
-        <div class="step reveal"><div class="num">3</div><h3>Open a Discord ticket</h3><p>Join the <a href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">Discord</a>, open a ticket in <b>#support</b>, and send your confirmation screenshot.</p></div>
-        <div class="step reveal"><div class="num">4</div><h3>We confirm your session</h3><p>Your requested time is confirmed in the ticket — weekdays after 3 PM Central, weekends flexible. Send your VOD before we start.</p></div>
+      <div class="steps reveal">
+        <div class="step"><div class="num">01</div><h3>Pick a plan &amp; pay</h3><p>Choose a session, tell us your preferred date and time, then check out securely with Stripe. Promo codes accepted.</p></div>
+        <div class="step"><div class="num">02</div><h3>Screenshot your confirmation</h3><p>After checkout, <b>screenshot your Stripe confirmation</b> — that's your proof of purchase.</p></div>
+        <div class="step"><div class="num">03</div><h3>Open a Discord ticket</h3><p>Join the <a href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener">Discord</a>, open a ticket in <b>#support</b>, and send your confirmation screenshot.</p></div>
+        <div class="step"><div class="num">04</div><h3>We confirm your session</h3><p>Your requested time is confirmed in the ticket — weekdays after 3 PM Central, weekends flexible. Send your VOD before we start.</p></div>
       </div>
-      <div class="notice reveal"><span aria-hidden="true">⚠</span><p><b>Important:</b> after checkout, screenshot your Stripe confirmation and send it in a Discord #support ticket — that's how your session gets booked. No screenshot, no booking.</p></div>
+      <div class="notice reveal"><b>Important:</b> after checkout, screenshot your Stripe confirmation and send it in a Discord #support ticket — that's how your session gets booked. No screenshot, no booking.</div>
     </div>
   </section>
 
@@ -254,45 +268,45 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
       <div class="plans">
         <div class="plan reveal">
           <h3>30 Minute Session</h3><div class="dur">Quick tune-up</div>
-          <div class="price-row"><span class="was">$12</span><span class="price">$9</span><span class="off-badge">25% OFF</span><span class="per">one-time</span></div><div class="value-note"></div>
+          <div class="price-row"><span class="was">$12</span><span class="price">$9</span><span class="off-badge">25% off</span><span class="per">one-time</span></div><div class="value-note"></div>
           <ul><li>Live one-on-one coaching</li><li>Focus on one or two weak points</li><li>Clear drills to practice after</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="30 Minute PvP Coaching — $9" data-link="https://buy.stripe.com/9B6bJ02Mq2as7ZV5pPgYU04">Book 30 minutes</button>
         </div>
         <div class="plan featured reveal">
-          <span class="tag">Most popular</span>
+          <div class="tag">Most popular</div>
           <h3>45 Minute Session + VOD Review</h3><div class="dur">Lesson + your gameplay reviewed</div>
-          <div class="price-row"><span class="was">$20</span><span class="price">$15</span><span class="off-badge">25% OFF</span><span class="per">one-time</span></div><div class="value-note">Best first session</div>
+          <div class="price-row"><span class="was">$20</span><span class="price">$15</span><span class="off-badge">25% off</span><span class="per">one-time</span></div><div class="value-note">Best first session</div>
           <ul><li>Live one-on-one coaching</li><li>Full VOD review of your fights</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-primary book-btn" data-plan="45 Minute PvP Coaching + VOD Review — $15" data-link="https://buy.stripe.com/8x200iaeS16odkfbOdgYU05">Book 45 minutes</button>
         </div>
         <div class="plan reveal">
           <h3>1 Hour Session + VOD Review</h3><div class="dur">The full session</div>
-          <div class="price-row"><span class="was">$25</span><span class="price">$19</span><span class="off-badge">25% OFF</span><span class="per">one-time</span></div><div class="value-note">$19/hr — better value than 45 min</div>
+          <div class="price-row"><span class="was">$25</span><span class="price">$19</span><span class="off-badge">25% off</span><span class="per">one-time</span></div><div class="value-note">$19/hr — better value than 45 min</div>
           <ul><li>Live one-on-one coaching</li><li>Full VOD review of your fights</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="1 Hour PvP Coaching + VOD Review — $19" data-link="https://buy.stripe.com/fZu7sKgDgeXe2FBf0pgYU06">Book 1 hour</button>
         </div>
         <div class="plan reveal">
           <h3>1.5 Hour Session + VOD Review</h3><div class="dur">Deep dive</div>
-          <div class="price-row"><span class="was">$36</span><span class="price">$27</span><span class="off-badge">25% OFF</span><span class="per">one-time</span></div><div class="value-note">$18/hr</div>
+          <div class="price-row"><span class="was">$36</span><span class="price">$27</span><span class="off-badge">25% off</span><span class="per">one-time</span></div><div class="value-note">$18/hr</div>
           <ul><li>Extended live coaching</li><li>Full VOD review, multiple fights</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="1.5 Hour PvP Coaching + VOD Review — $27" data-link="https://buy.stripe.com/eVq9AS4UyaGYdkf2dDgYU07">Book 1.5 hours</button>
         </div>
         <div class="plan reveal">
           <h3>2 Hour Session + VOD Review</h3><div class="dur">Serious improvement block</div>
-          <div class="price-row"><span class="was">$47</span><span class="price">$35</span><span class="off-badge">25% OFF</span><span class="per">one-time</span></div><div class="value-note">$17.50/hr</div>
+          <div class="price-row"><span class="was">$47</span><span class="price">$35</span><span class="off-badge">25% off</span><span class="per">one-time</span></div><div class="value-note">$17.50/hr</div>
           <ul><li>Extended live coaching</li><li>Full VOD review, multiple fights</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="2 Hour PvP Coaching + VOD Review — $35" data-link="https://buy.stripe.com/fZu4gyaeS7uM6VR7xXgYU08">Book 2 hours</button>
         </div>
         <div class="plan reveal">
           <h3>3 Hour Session + VOD Review</h3><div class="dur">Full breakdown</div>
-          <div class="price-row"><span class="was">$65</span><span class="price">$49</span><span class="off-badge">25% OFF</span><span class="per">one-time</span></div><div class="value-note">≈ $16.33/hr</div>
+          <div class="price-row"><span class="was">$65</span><span class="price">$49</span><span class="off-badge">25% off</span><span class="per">one-time</span></div><div class="value-note">≈ $16.33/hr</div>
           <ul><li>Extended live coaching</li><li>Full VOD review, multiple fights</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="3 Hour PvP Coaching + VOD Review — $49" data-link="https://buy.stripe.com/dRm5kCbiW16ocgb9G5gYU09">Book 3 hours</button>
         </div>
         <div class="plan reveal">
-          <span class="tag">Best value</span>
+          <div class="tag">Best value</div>
           <h3>4 Hour Session + VOD Review</h3><div class="dur">Maximum value</div>
-          <div class="price-row"><span class="was">$87</span><span class="price">$65</span><span class="off-badge">25% OFF</span><span class="per">one-time</span></div><div class="value-note">$16.25/hr — lowest rate</div>
+          <div class="price-row"><span class="was">$87</span><span class="price">$65</span><span class="off-badge">25% off</span><span class="per">one-time</span></div><div class="value-note">$16.25/hr — lowest rate</div>
           <ul><li>Extended live coaching</li><li>Full VOD review, multiple fights</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="4 Hour PvP Coaching + VOD Review — $65" data-link="https://buy.stripe.com/bJe9AS2Mq4iAgwr2dDgYU0a">Book 4 hours</button>
         </div>
@@ -310,9 +324,9 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
       </div>
       <div class="member-grid">
         <div class="member-main reveal">
-          <span class="tag">Monthly membership</span>
+          <div class="tag">Monthly membership</div>
           <h3>Fire Aspect</h3>
-          <div class="price-row"><span class="was">$7</span><span class="price">$5</span><span class="off-badge">25% OFF</span><span class="per">/ month · cancel anytime</span></div>
+          <div class="price-row"><span class="was">$7</span><span class="price">$5</span><span class="off-badge">25% off</span><span class="per">/ month · cancel anytime</span></div>
           <ul>
             <li><b>5% off all coaching sessions</b> — member code shared in Discord, and it stacks on top of the Christmas Sale price</li>
             <li><b>Bring a Friend</b> access — add a friend to your session</li>
@@ -324,16 +338,16 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
         </div>
         <div class="addons">
           <div class="addon reveal">
-            <span class="tag">Member add-on</span>
+            <div class="tag">Member add-on</div>
             <h3>Bring a Friend</h3>
             <p>Add a friend to your coaching session so you can both learn in the same lesson. Members only.</p>
-            <div class="row"><span class="price-block"><span class="was">$9</span><span><span class="price">$7</span> <span class="off-badge">25% OFF</span></span></span><a class="btn btn-ghost btn-sm" href="https://buy.stripe.com/eVq28q86KdTa6VR9G5gYU0c" target="_blank" rel="noopener">Add to session</a></div>
+            <div class="row"><span class="price-block"><span class="was">$9</span><span><span class="price">$7</span> <span class="off-badge">25% off</span></span></span><a class="btn btn-ghost btn-sm" href="https://buy.stripe.com/eVq28q86KdTa6VR9G5gYU0c" target="_blank" rel="noopener">Add to session</a></div>
           </div>
           <div class="addon reveal">
-            <span class="tag">Member add-on</span>
+            <div class="tag">Member add-on</div>
             <h3>Extra VOD Review</h3>
             <p>Send another VOD and get a detailed breakdown of what to fix, on top of your session. Members only.</p>
-            <div class="row"><span class="price-block"><span class="was">$7</span><span><span class="price">$5</span> <span class="off-badge">25% OFF</span></span></span><a class="btn btn-ghost btn-sm" href="https://buy.stripe.com/fZu9AS1ImaGYeojaK9gYU0d" target="_blank" rel="noopener">Add VOD review</a></div>
+            <div class="row"><span class="price-block"><span class="was">$7</span><span><span class="price">$5</span> <span class="off-badge">25% off</span></span></span><a class="btn btn-ghost btn-sm" href="https://buy.stripe.com/fZu9AS1ImaGYeojaK9gYU0d" target="_blank" rel="noopener">Add VOD review</a></div>
           </div>
         </div>
       </div>
@@ -344,16 +358,16 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
   <section id="faq" class="alt">
     <div class="wrap">
       <div class="sec-head center reveal"><div class="kicker">FAQ</div><h2>Common questions</h2></div>
-      <div class="faq">
-        <details class="reveal"><summary>What happens after I pay?</summary><p>After checkout, <b>screenshot your Stripe confirmation and send it in a Discord #support ticket</b> — that's how your session gets booked. Your requested date and time are confirmed in the ticket, you send your VOD, and we meet for the live session.</p></details>
-        <details class="reveal"><summary>When are sessions available?</summary><p>Weekdays after 3 PM Central Time, with flexible weekend times. Pick your preferred date and time when booking — it's confirmed in your Discord ticket.</p></details>
-        <details class="reveal"><summary>How do I send my VOD?</summary><p>Upload your gameplay to YouTube (unlisted is fine) and drop the link in your ticket before the session. Recent fights where you felt stuck are the most useful.</p></details>
-        <details class="reveal"><summary>What version and kits do you coach?</summary><p>Modern PvP (1.21.1+) — Sword, Crystal, Spear/Mace, and UHC. Aspect is ranked HT3 Sword, LT3 Crystal, HT4 Spear/Mace, and HT4 UHC.</p></details>
-        <details class="reveal"><summary>I'm a beginner. Is this for me?</summary><p>Yes. Sessions are built around your level, whether you're learning the basics or pushing for a higher tier.</p></details>
-        <details class="reveal"><summary>How does the member discount work?</summary><p>Fire Aspect members get 5% off coaching with a member code shared in Discord. Enter it at Stripe checkout — promo codes are accepted on every plan.</p></details>
-        <details class="reveal"><summary>When does the Christmas Sale end?</summary><p>The 25% off Christmas Sale runs until <b>January 1, 2027 at midnight Central Time</b>. Prices go back up after that. Fire Aspect members can still stack their extra 5% member code on top of the sale price.</p></details>
-        <details class="reveal"><summary>How many slots are there each week?</summary><p>Sessions run after school hours Central Time, so weekly slots are limited. Booking earlier gives you the best choice of times — your slot is confirmed once your confirmation screenshot is received in Discord.</p></details>
-        <details class="reveal"><summary>Can I cancel the membership?</summary><p>Yes, anytime. The Fire Aspect membership renews monthly until you cancel, and you keep your perks until the end of the paid month.</p></details>
+      <div class="faq reveal">
+        <details><summary>What happens after I pay?</summary><p>After checkout, <b>screenshot your Stripe confirmation and send it in a Discord #support ticket</b> — that's how your session gets booked. Your requested date and time are confirmed in the ticket, you send your VOD, and we meet for the live session.</p></details>
+        <details><summary>When are sessions available?</summary><p>Weekdays after 3 PM Central Time, with flexible weekend times. Pick your preferred date and time when booking — it's confirmed in your Discord ticket.</p></details>
+        <details><summary>How do I send my VOD?</summary><p>Upload your gameplay to YouTube (unlisted is fine) and drop the link in your ticket before the session. Recent fights where you felt stuck are the most useful.</p></details>
+        <details><summary>What version and kits do you coach?</summary><p>Modern PvP (1.21.1+) — Sword, Crystal, Spear/Mace, and UHC. Aspect is ranked HT3 Sword, LT3 Crystal, HT4 Spear/Mace, and HT4 UHC.</p></details>
+        <details><summary>I'm a beginner. Is this for me?</summary><p>Yes. Sessions are built around your level, whether you're learning the basics or pushing for a higher tier.</p></details>
+        <details><summary>How does the member discount work?</summary><p>Fire Aspect members get 5% off coaching with a member code shared in Discord. Enter it at Stripe checkout — promo codes are accepted on every plan.</p></details>
+        <details><summary>When does the Christmas Sale end?</summary><p>The 25% off Christmas Sale runs until <b>January 1, 2027 at midnight Central Time</b>. Prices go back up after that. Fire Aspect members can still stack their extra 5% member code on top of the sale price.</p></details>
+        <details><summary>How many slots are there each week?</summary><p>Sessions run after school hours Central Time, so weekly slots are limited. Booking earlier gives you the best choice of times — your slot is confirmed once your confirmation screenshot is received in Discord.</p></details>
+        <details><summary>Can I cancel the membership?</summary><p>Yes, anytime. The Fire Aspect membership renews monthly until you cancel, and you keep your perks until the end of the paid month.</p></details>
       </div>
     </div>
   </section>
@@ -377,7 +391,7 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="#top"><span>Aspect<small>PvP Coaching</small></span></a>
+        <a class="brand" href="#top">Aspect<small>PvP Coaching</small></a>
         <p>One-on-one Minecraft PvP coaching. Book a plan, send your confirmation screenshot in Discord, and get scheduled.</p>
       </div>
       <nav class="foot-links">
@@ -386,6 +400,8 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
         <a href="https://www.youtube.com/@CallMeAspectOfficial" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.instagram.com/callmeaspect_" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.twitch.tv/callmeaspect" target="_blank" rel="noopener">Twitch</a>
+        <button type="button" class="linklike privacy-open">Privacy Policy</button>
+        <button id="musicBtn" type="button" class="linklike" aria-pressed="false">Music <span class="state" id="musicState">Off</span></button>
       </nav>
     </div>
     <div class="copy"><span>© Aspect PvP Coaching</span><span>Payments processed securely by Stripe · Memberships can be cancelled anytime</span></div>
@@ -440,7 +456,6 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
   </div>
 </div>
 
-
 <!-- Cookie consent -->
 <div id="cookieBar" role="dialog" aria-label="Cookie consent">
   <h3>We value your privacy</h3>
@@ -469,33 +484,12 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
   </div>
 </div>
 
-<button id="musicBtn" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> Music</button>
-
 <script>
-// Subtle soul-fire particles (restrained)
-(function(){
-  var c=document.getElementById('souls'),x=c.getContext('2d'),W,H,ps=[];
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function size(){W=c.width=innerWidth;H=c.height=innerHeight;}
-  size();addEventListener('resize',size);
-  var N=Math.min(42,Math.floor(innerWidth/36));
-  for(var i=0;i<N;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.6,s:Math.random()*.35+.12,drift:Math.random()*Math.PI*2,a:Math.random()*.5+.15});
-  function tick(){
-    x.clearRect(0,0,W,H);
-    for(var i=0;i<ps.length;i++){var p=ps[i];p.y-=p.s;p.drift+=.008;p.x+=Math.sin(p.drift)*.25;
-      if(p.y<-6){p.y=H+6;p.x=Math.random()*W;}
-      var g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5);
-      g.addColorStop(0,'rgba(94,234,212,'+(p.a*.8)+')');g.addColorStop(1,'rgba(94,234,212,0)');
-      x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*5,0,7);x.fill();}
-    if(!reduce)requestAnimationFrame(tick);
-  }
-  tick();
-})();
-// Scroll reveal
+// Scroll reveal — fade only
 (function(){
   var els=document.querySelectorAll('.reveal');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});
   els.forEach(function(e){io.observe(e)});
 })();
 // Booking modal
@@ -553,7 +547,6 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
     setTimeout(function(){window.location.href=currentLink;},600);
   });
 })();
-
 // Christmas Sale countdown — ends Jan 1, 2027 00:00 Central (CST = UTC-6)
 (function(){
   var el=document.getElementById('saleCountdown');
@@ -565,23 +558,6 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
     var s=Math.floor(ms/1000),d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60;
     el.textContent='Ends in '+d+'d '+pad(hh)+'h '+pad(mm)+'m '+pad(ss)+'s';
     setTimeout(tick,1000);
-  }
-  tick();
-})();
-// Subtle snow (restrained, respects reduced motion)
-(function(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,ps=[];
-  function size(){W=c.width=innerWidth;H=c.height=innerHeight;}
-  size();addEventListener('resize',size);
-  var N=Math.min(70,Math.floor(innerWidth/22));
-  for(var i=0;i<N;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.8,s:Math.random()*.7+.3,drift:Math.random()*Math.PI*2,a:Math.random()*.55+.2});
-  function tick(){
-    x.clearRect(0,0,W,H);x.fillStyle='#fff';
-    for(var i=0;i<ps.length;i++){var p=ps[i];p.y+=p.s;p.drift+=.01;p.x+=Math.sin(p.drift)*.4;
-      if(p.y>H+6){p.y=-6;p.x=Math.random()*W;}
-      x.globalAlpha=p.a;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
-    x.globalAlpha=1;requestAnimationFrame(tick);
   }
   tick();
 })();
@@ -606,7 +582,8 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
 })();
 // Ambient music toggle (WebAudio, off by default)
 (function(){
-  var btn=document.getElementById('musicBtn'),ctx=null,master=null,timer=null,on=false,step=0;
+  var btn=document.getElementById('musicBtn'),state=document.getElementById('musicState'),
+      ctx=null,master=null,timer=null,on=false,step=0;
   var chords=[[110,164.81,261.63],[87.31,130.81,220],[130.81,196,261.63],[98,146.83,246.94]];
   function pad(freqs){
     freqs.forEach(function(f){
@@ -646,6 +623,7 @@ button.linklike{background:none;border:none;font:inherit;cursor:pointer;padding:
       master.connect(delay);delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(ctx.destination);
     }
     on=!on;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');
+    state.textContent=on?'On':'Off';
     if(on){ctx.resume();cycle();timer=setInterval(cycle,5200);}
     else{clearInterval(timer);ctx.suspend();}
   });
