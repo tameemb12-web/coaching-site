@@ -651,15 +651,18 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 40p
     var btn=document.getElementById('continueBtn');
     btn.disabled=true;btn.textContent='Taking you to checkout…';
     // Send booking details; never block payment on this request.
+    var go=function(){window.location.href=currentLink;};
     try{
-      fetch('https://formsubmit.co/ajax/linkerdontreply@gmail.com',{
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(data),
-        keepalive:true
-      }).catch(function(){});
-    }catch(_){}
-    setTimeout(function(){window.location.href=currentLink;},600);
+      Promise.race([
+        fetch('https://formsubmit.co/ajax/b587450a7ead60e110afaee21316ccbf',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body:JSON.stringify(data),
+          keepalive:true
+        }),
+        new Promise(function(r){setTimeout(r,4000);})
+      ]).then(go,go);
+    }catch(_){go();}
   });
 })();
 
@@ -700,7 +703,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 40p
     var btn=document.getElementById('reviewSubmitBtn');
     btn.disabled=true;btn.textContent='Submitting…';
     function showDone(html){form.style.display='none';done.innerHTML=html;done.style.display='block';}
-    fetch('https://formsubmit.co/ajax/linkerdontreply@gmail.com',{
+    fetch('https://formsubmit.co/ajax/b587450a7ead60e110afaee21316ccbf',{
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify(data)
