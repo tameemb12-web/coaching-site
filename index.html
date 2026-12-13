@@ -494,6 +494,14 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 40p
         </select>
       </div>
       <div class="field">
+        <label for="f-region">Region <span class="req">*</span></label>
+        <select id="f-region" name="region">
+          <option value="">Select your region</option>
+          <option>NA East</option><option>NA Central</option><option>NA West</option>
+          <option>EU</option><option>AS</option><option>SA</option><option>OC</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field">
         <label for="f-notes">What do you want to practice?</label>
         <textarea id="f-notes" name="notes" placeholder="e.g. Crystal placements, W-tapping, aim consistency…"></textarea>
       </div>
@@ -583,7 +591,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 40p
       <button type="button" class="close-x" id="privacyClose" aria-label="Close">✕</button>
     </div>
     <div class="privacy-body">
-      <p><b>What we collect.</b> When you book, we collect your Minecraft username, Discord username, preferred date and time, gamemode, and anything you write in the practice-notes box.</p>
+      <p><b>What we collect.</b> When you book, we collect your Minecraft username, Discord username, preferred date and time, gamemode, region, and anything you write in the practice-notes box.</p>
       <p><b>How it's used.</b> Your booking details are sent to the coach's email via FormSubmit so your session can be scheduled and confirmed in Discord. We don't sell your data or use it for advertising.</p>
       <p><b>Reviews.</b> If you submit a review, your name, star rating, review text, plan, checkout email, and optional Discord username are sent to the coach's email via FormSubmit. Reviews are published only after the checkout email is verified against a Stripe purchase. Your email is never published.</p>
       <p><b>Payments.</b> All payments are processed by Stripe. This site never sees or stores your card details.</p>
@@ -630,6 +638,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 40p
       date:dateInput.value,
       time:document.getElementById('f-time').value,
       gamemode:document.getElementById('f-gamemode').value,
+      region:document.getElementById('f-region').value,
       notes:document.getElementById('f-notes').value.trim(),
       _subject:'New coaching booking — '+currentPlan
     };
@@ -639,6 +648,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 40p
     if(!data.date)missing.push('preferred date');
     if(!data.time)missing.push('preferred time');
     if(!data.gamemode)missing.push('gamemode');
+    if(!data.region)missing.push('region');
     if(missing.length){
       err.textContent='Please fill in: '+missing.join(', ')+'.';
       err.style.display='block';return;
