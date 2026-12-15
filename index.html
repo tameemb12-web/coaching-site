@@ -389,6 +389,94 @@ details[open] summary::after{transform:rotate(180deg)}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.btn,.plan,.step,.addon{transition:none}.plan:hover,.step:hover,.addon:hover,.btn:hover{transform:none}}
 @media(max-width:640px){.plan:hover,.step:hover,.addon:hover{transform:none}}
 
+
+/* ===== Rebuild Dec 15: dark niche, light animation, clips showcase ===== */
+:root{--bg:#07090d;--bg2:#0a0d12;--panel:#0d1117;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--text:#f2f3f5;--muted:#9aa3ae;--faint:#646d78;--accent:#5fb3a6;--max:1180px;--radius:18px}
+body{background:var(--bg)}
+.sale-bar{background:#0a0d12}
+header{background:rgba(7,9,13,.86)}
+.brand{font-size:17px;letter-spacing:-.02em}
+.hero{padding:132px 0 104px;background-image:linear-gradient(180deg,rgba(5,8,10,.82),rgba(7,9,13,.97) 78%),url('banner.png');background-position:center 32%}
+.hero::before{opacity:.28}
+.hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:72px;align-items:center}
+h1{font-size:clamp(52px,8.2vw,96px);line-height:.98;letter-spacing:-.045em;font-weight:800}
+h1 .line{display:block;animation:riseIn .8s cubic-bezier(.22,.8,.3,1) both}
+h1 .accent-line{color:transparent;-webkit-text-stroke:1.5px rgba(242,243,245,.85);animation-delay:.12s}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.eyebrow{animation:riseIn .7s ease both}
+.lede{font-size:18px;max-width:36em;animation:riseIn .8s .2s ease both}
+.hero-cta{animation:riseIn .8s .3s ease both}
+.discord-required{animation:riseIn .8s .4s ease both;border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+.coach-card{animation:riseIn .9s .25s ease both;background:rgba(13,17,23,.78);padding:32px}
+.btn{border-radius:999px;padding:14px 28px}
+.btn-sm{padding:10px 20px}
+.discord-icon-link{border-radius:999px}
+section{padding:120px 0}
+h2{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.035em;line-height:1.05}
+.sec-head{max-width:680px;margin-bottom:64px}
+.kicker{color:var(--accent)}
+/* marquee */
+.marquee{overflow:hidden;border-bottom:1px solid var(--line);padding:20px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:56px;padding-right:56px;animation:marquee 30s linear infinite;will-change:transform}
+.marquee-track span{font-size:13px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
+.marquee-track span::after{content:"·";margin-left:56px;color:var(--accent)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* clips showcase */
+.clips{padding:112px 0 120px}
+.clips-head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:56px}
+.clips-head p{color:var(--muted);max-width:34em;font-size:16.5px;line-height:1.7;padding-bottom:6px}
+.clips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.clip{transition:transform .3s cubic-bezier(.22,.8,.3,1)}
+.clip:hover{transform:translateY(-6px)}
+.clip-frame{position:relative;aspect-ratio:4/5;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(165deg,rgba(95,179,166,.13),transparent 45%),linear-gradient(180deg,rgba(5,8,10,.55),rgba(7,9,13,.92)),url('banner.png');background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:border-color .3s,box-shadow .3s}
+.clip:nth-child(2) .clip-frame{background-position:22% center}
+.clip:nth-child(3) .clip-frame{background-position:78% center}
+.clip:hover .clip-frame{border-color:rgba(95,179,166,.5);box-shadow:0 28px 56px rgba(0,0,0,.5)}
+.clip-mode{position:absolute;top:18px;left:18px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--text);background:rgba(7,9,13,.62);border:1px solid var(--line2);padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.clip-play{width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(7,9,13,.45);backdrop-filter:blur(6px);position:relative;transition:transform .3s,background .3s}
+.clip-play::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-38%,-50%);border-left:16px solid var(--text);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.clip-play::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(95,179,166,.55);animation:pulseRing 2.6s ease-out infinite}
+@keyframes pulseRing{0%{transform:scale(1);opacity:.8}70%{transform:scale(1.35);opacity:0}100%{opacity:0}}
+.clip:hover .clip-play{transform:scale(1.08);background:rgba(95,179,166,.25)}
+.clip-soon{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.clip-meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 4px 0}
+.clip-meta h3{font-size:19px;letter-spacing:-.02em}
+.clip-meta span{color:var(--faint);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+/* calmer cards, more air */
+.plan,.step,.addon,.member-main,.review-card,.refund-card{background:var(--panel)}
+.plan{padding:38px 32px}
+.plan:hover,.step:hover,.addon:hover{transform:translateY(-3px)}
+.price{font-size:40px}
+.steps{gap:24px}
+.step{padding:36px 30px}
+.step .num{color:var(--accent)}
+.notice{border-radius:var(--radius);box-shadow:none;border-left:1px solid var(--line)}
+footer{padding:88px 0 48px}
+@media(max-width:900px){
+ .hero{padding:84px 0 72px}.hero-grid{grid-template-columns:minmax(0,1fr);gap:48px}
+ .clips-head{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:40px}
+ .clips-grid{grid-template-columns:1fr;max-width:460px}
+ .clip-frame{aspect-ratio:16/11}
+ section{padding:84px 0}.clips{padding:80px 0 88px}
+}
+@media(max-width:640px){
+ h1{font-size:clamp(46px,14vw,64px)}
+ .hero{padding:64px 0 56px}
+ .lede{font-size:16.5px}
+ .hero-cta .btn{flex:1 1 100%}
+ .coach-card{padding:24px}
+ section{padding:68px 0}.clips{padding:64px 0 72px}
+ .sec-head{margin-bottom:42px}
+ .clip-play{width:60px;height:60px}
+ .marquee{padding:16px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ h1 .line,.eyebrow,.lede,.hero-cta,.discord-required,.coach-card{animation:none}
+ .marquee-track{animation:none}
+ .clip-play::after{animation:none}
+ .clip,.clip:hover{transition:none;transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -397,7 +485,7 @@ details[open] summary::after{transform:rotate(180deg)}
   <div class="wrap nav">
     <a class="brand" href="#top">Aspect<small>PvP Coaching</small></a>
     <nav class="nav-links">
-      <a href="#how">How it works</a><a href="#plans">Plans</a><a href="#membership">Membership</a><a href="#reviews">Reviews</a><button type="button" class="linklike privacy-open">Privacy Policy</button><a href="#faq">FAQ</a>
+      <a href="#wins">Clips</a><a href="#how">How it works</a><a href="#plans">Plans</a><a href="#membership">Membership</a><a href="#reviews">Reviews</a><button type="button" class="linklike privacy-open">Privacy Policy</button><a href="#faq">FAQ</a>
       <a class="discord-icon-link" href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener" aria-label="Join Aspect's Discord" title="Join the Discord"><svg class="discord-icon" viewBox="0 0 127.14 96.36" aria-hidden="true" focusable="false"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg></a>
       <a class="btn btn-primary btn-sm" href="#plans">Book a session</a>
     </nav>
@@ -408,7 +496,7 @@ details[open] summary::after{transform:rotate(180deg)}
     <div class="wrap hero-grid">
       <div>
         <div class="eyebrow">Minecraft PvP Coaching</div>
-        <h1>One-on-one coaching.</h1>
+        <h1><span class="line">One-on-one</span><span class="line accent-line">coaching.</span></h1>
         <p class="lede">One-on-one sessions built around your gameplay — mechanics, game sense, and the decisions costing you fights. Pick a plan, choose your time, and send your confirmation screenshot in Discord to lock it in.</p>
         <p class="lede" style="font-size:15px;margin-top:-14px;color:var(--muted)">Always one-on-one — no group scaling, full attention on your gameplay.</p>
         <div class="hero-cta">
@@ -429,6 +517,35 @@ details[open] summary::after{transform:rotate(180deg)}
     </div>
   </div>
 
+
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Diamond SMP</span><span>Diamond Pot</span><span>Neth Pot</span><span>One-on-one</span><span>VOD review</span><span>Diamond SMP</span><span>Diamond Pot</span><span>Neth Pot</span><span>One-on-one</span><span>VOD review</span></div></div>
+  <section id="wins" class="clips">
+    <div class="wrap">
+      <div class="clips-head reveal">
+        <div>
+          <div class="kicker">PvP clips</div>
+          <h2>See it in game.</h2>
+        </div>
+        <p>Win recordings from each gamemode — dropping here soon. This is the gameplay your session gets built around.</p>
+      </div>
+      <div class="clips-grid">
+        <article class="clip reveal">
+          <div class="clip-frame"><span class="clip-mode">Diamond SMP</span><span class="clip-play" aria-hidden="true"></span><span class="clip-soon">Wins coming soon</span></div>
+          <div class="clip-meta"><h3>Diamond SMP</h3><span>Win recording</span></div>
+        </article>
+        <article class="clip reveal">
+          <div class="clip-frame"><span class="clip-mode">Diamond Pot</span><span class="clip-play" aria-hidden="true"></span><span class="clip-soon">Wins coming soon</span></div>
+          <div class="clip-meta"><h3>Diamond Pot</h3><span>Win recording</span></div>
+        </article>
+        <article class="clip reveal">
+          <div class="clip-frame"><span class="clip-mode">Neth Pot</span><span class="clip-play" aria-hidden="true"></span><span class="clip-soon">Wins coming soon</span></div>
+          <div class="clip-meta"><h3>Neth Pot</h3><span>Win recording</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="how">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -446,16 +563,6 @@ details[open] summary::after{transform:rotate(180deg)}
     </div>
   </section>
 
-  <section id="wins">
-    <div class="wrap">
-      <div class="sec-head reveal"><div class="kicker">Gameplay</div><h2>See it in game</h2><p>Win recordings from each gamemode — coming soon.</p></div>
-      <div class="wins-grid">
-        <div class="win-slot reveal"><h3>Diamond SMP</h3><div class="video-slot">🎬 Wins coming soon</div></div>
-        <div class="win-slot reveal"><h3>Diamond Pot</h3><div class="video-slot">🎬 Wins coming soon</div></div>
-        <div class="win-slot reveal"><h3>Neth Pot</h3><div class="video-slot">🎬 Wins coming soon</div></div>
-      </div>
-    </div>
-  </section>
   <section id="plans" class="alt">
     <div class="wrap">
       <div class="sec-head center reveal">
