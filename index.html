@@ -284,6 +284,43 @@ summary{align-items:center}
 #privacyGate .modal{max-width:480px}
 #privacyGate .fine a{color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transition:none}html{scroll-behavior:auto}}
+
+/* Airy declutter Dec 15 */
+:root{--max:1120px;--radius:14px}
+body{line-height:1.68}
+.wrap{padding:0 28px}
+.hero{padding:112px 0 88px}
+.hero-grid{gap:64px}
+.lede{margin:24px 0 36px;line-height:1.7}
+section{padding:104px 0}
+.sec-head{margin-bottom:56px}
+.sec-head p{margin-top:16px;line-height:1.7}
+.steps{gap:20px;border:none;overflow:visible}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px}
+.step+.step{border-left:1px solid var(--line)}
+.notice{margin-top:28px;padding:20px 24px}
+.plans{gap:24px}
+.plan{padding:34px 30px}
+.plan ul{gap:13px;margin:24px 0 32px;padding-top:24px;line-height:1.6}
+.plan-note{margin-top:40px}
+.member-grid{gap:24px}
+.member-main{padding:40px 36px}
+.addons{gap:24px}
+.addon{padding:32px 30px}
+.review-grid{gap:24px}
+.review-card{padding:30px}
+.refund-grid{gap:24px}
+.refund-card{padding:28px}
+details{padding:24px 2px}
+.wins-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.win-slot h3{font-size:16px;margin-bottom:12px}
+.video-slot{aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed rgba(255,255,255,.3);border-radius:14px;opacity:.8;color:var(--muted)}
+footer{padding:72px 0 44px}
+@media(max-width:900px){.hero{padding:72px 0 60px}.hero-grid{gap:44px}section{padding:76px 0}.steps{gap:16px}.step:nth-child(3){border-left:1px solid var(--line)}.step:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:700px){section{padding:64px 0}.sec-head{margin-bottom:40px}}
+@media(max-width:640px){.wrap{padding:0 20px}.hero{padding:56px 0 48px}.plans{gap:18px}.plan{padding:26px 22px}.member-main,.addon{padding:26px 22px}.step{padding:26px 22px}}
+@media(max-width:540px){.step+.step{border-top:1px solid var(--line)}}
+
 </style>
 </head>
 <body>
@@ -341,14 +378,31 @@ summary{align-items:center}
     </div>
   </section>
 
-  <section id="wins"><h2>See it in game</h2><p>Win recordings from each gamemode — coming soon.</p><div class="wins-grid"><div class="win-slot"><h3>Diamond SMP</h3><div class="video-slot">🎬 Wins coming soon</div></div><div class="win-slot"><h3>Diamond Pot</h3><div class="video-slot">🎬 Wins coming soon</div></div><div class="win-slot"><h3>Neth Pot</h3><div class="video-slot">🎬 Wins coming soon</div></div></div></section><style>.wins-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.video-slot{aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed rgba(255,255,255,.3);border-radius:14px;opacity:.8}</style><section id="plans" class="alt">
+  <section id="wins">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="kicker">Gameplay</div><h2>See it in game</h2><p>Win recordings from each gamemode — coming soon.</p></div>
+      <div class="wins-grid">
+        <div class="win-slot reveal"><h3>Diamond SMP</h3><div class="video-slot">🎬 Wins coming soon</div></div>
+        <div class="win-slot reveal"><h3>Diamond Pot</h3><div class="video-slot">🎬 Wins coming soon</div></div>
+        <div class="win-slot reveal"><h3>Neth Pot</h3><div class="video-slot">🎬 Wins coming soon</div></div>
+      </div>
+    </div>
+  </section>
+  <section id="plans" class="alt">
     <div class="wrap">
       <div class="sec-head center reveal">
         <div class="kicker">Sessions</div>
         <h2>Coaching plans</h2>
-        <p><span class="sale-note">Christmas Sale: 25% off until Jan 1.</span> Longer sessions cost less per hour and go deeper — the 4-hour plan is the best value. Every plan from 45 minutes up includes a full VOD review. Slots are limited each week, so book your time early.</p>
+        <p><span class="sale-note">Christmas Sale: 25% off until Jan 1.</span> Longer sessions cost less per hour and go deeper — the 4-hour plan is the best value. Every plan from 45 minutes up includes a VOD review of your gameplay video (<b>up to 30 minutes of video per plan</b>). Slots are limited each week, so book your time early.</p>
       </div>
       <div class="plans">
+        <div class="plan reveal">
+          <div class="tag">Cheapest start</div>
+          <h3>30 Minute VOD Review</h3><div class="dur">Just your gameplay reviewed — no live session</div>
+          <div class="price-row"><span class="price">$5</span><span class="per">one-time</span></div><div class="value-note">Send your video, get the breakdown</div>
+          <ul><li>30-minute VOD review</li><li>Your gameplay video, up to 30 minutes</li><li>What to fix + drills to practice</li></ul>
+          <button type="button" class="btn btn-ghost book-btn" data-plan="30 Minute VOD Review — $5" data-link="https://buy.stripe.com/6oU6oG2MqcP62FB3hHgYU0e">Book VOD review</button>
+        </div>
         <div class="plan reveal">
           <h3>30 Minute Session</h3><div class="dur">Quick tune-up</div>
           <div class="price-row"><span class="was">$12</span><span class="price">$9</span><span class="off-badge">25% off</span><span class="per">one-time</span></div><div class="value-note"></div>
@@ -359,38 +413,38 @@ summary{align-items:center}
           <div class="tag">Most popular</div>
           <h3>45 Minute Session + VOD Review</h3><div class="dur">Lesson + your gameplay reviewed</div>
           <div class="price-row"><span class="was">$20</span><span class="price">$15</span><span class="off-badge">25% off</span><span class="per">one-time</span></div><div class="value-note">Best first session</div>
-          <ul><li>Live one-on-one coaching</li><li>Full VOD review of your fights</li><li>Personal improvement plan</li></ul>
+          <ul><li>Live one-on-one coaching</li><li>VOD review — video up to 30 minutes</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-primary book-btn" data-plan="45 Minute PvP Coaching + VOD Review — $15" data-link="https://buy.stripe.com/8x200iaeS16odkfbOdgYU05">Book 45 minutes</button>
         </div>
         <div class="plan reveal">
           <h3>1 Hour Session + VOD Review</h3><div class="dur">The full session</div>
           <div class="price-row"><span class="was">$25</span><span class="price">$19</span><span class="off-badge">25% off</span><span class="per">one-time</span></div><div class="value-note">$19/hr — better value than 45 min</div>
-          <ul><li>Live one-on-one coaching</li><li>Full VOD review of your fights</li><li>Personal improvement plan</li></ul>
+          <ul><li>Live one-on-one coaching</li><li>VOD review — video up to 30 minutes</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="1 Hour PvP Coaching + VOD Review — $19" data-link="https://buy.stripe.com/fZu7sKgDgeXe2FBf0pgYU06">Book 1 hour</button>
         </div>
         <div class="plan reveal">
           <h3>1.5 Hour Session + VOD Review</h3><div class="dur">Deep dive</div>
           <div class="price-row"><span class="was">$36</span><span class="price">$27</span><span class="off-badge">25% off</span><span class="per">one-time</span></div><div class="value-note">$18/hr</div>
-          <ul><li>Extended live coaching</li><li>Full VOD review, multiple fights</li><li>Personal improvement plan</li></ul>
+          <ul><li>Extended live coaching</li><li>VOD review — video up to 30 minutes</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="1.5 Hour PvP Coaching + VOD Review — $27" data-link="https://buy.stripe.com/eVq9AS4UyaGYdkf2dDgYU07">Book 1.5 hours</button>
         </div>
         <div class="plan reveal">
           <h3>2 Hour Session + VOD Review</h3><div class="dur">Serious improvement block</div>
           <div class="price-row"><span class="was">$47</span><span class="price">$35</span><span class="off-badge">25% off</span><span class="per">one-time</span></div><div class="value-note">$17.50/hr</div>
-          <ul><li>Extended live coaching</li><li>Full VOD review, multiple fights</li><li>Personal improvement plan</li></ul>
+          <ul><li>Extended live coaching</li><li>VOD review — video up to 30 minutes</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="2 Hour PvP Coaching + VOD Review — $35" data-link="https://buy.stripe.com/fZu4gyaeS7uM6VR7xXgYU08">Book 2 hours</button>
         </div>
         <div class="plan reveal">
           <h3>3 Hour Session + VOD Review</h3><div class="dur">Full breakdown</div>
           <div class="price-row"><span class="was">$65</span><span class="price">$49</span><span class="off-badge">25% off</span><span class="per">one-time</span></div><div class="value-note">≈ $16.33/hr</div>
-          <ul><li>Extended live coaching</li><li>Full VOD review, multiple fights</li><li>Personal improvement plan</li></ul>
+          <ul><li>Extended live coaching</li><li>VOD review — video up to 30 minutes</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="3 Hour PvP Coaching + VOD Review — $49" data-link="https://buy.stripe.com/dRm5kCbiW16ocgb9G5gYU09">Book 3 hours</button>
         </div>
         <div class="plan reveal">
           <div class="tag">Best value</div>
           <h3>4 Hour Session + VOD Review</h3><div class="dur">Maximum value</div>
           <div class="price-row"><span class="was">$87</span><span class="price">$65</span><span class="off-badge">25% off</span><span class="per">one-time</span></div><div class="value-note">$16.25/hr — lowest rate</div>
-          <ul><li>Extended live coaching</li><li>Full VOD review, multiple fights</li><li>Personal improvement plan</li></ul>
+          <ul><li>Extended live coaching</li><li>VOD review — video up to 30 minutes</li><li>Personal improvement plan</li></ul>
           <button type="button" class="btn btn-ghost book-btn" data-plan="4 Hour PvP Coaching + VOD Review — $65" data-link="https://buy.stripe.com/bJe9AS2Mq4iAgwr2dDgYU0a">Book 4 hours</button>
         </div>
       </div>
@@ -429,7 +483,7 @@ summary{align-items:center}
           <div class="addon reveal">
             <div class="tag">Member add-on</div>
             <h3>Extra VOD Review</h3>
-            <p>Send another VOD and get a detailed breakdown of what to fix, on top of your session. Members only.</p>
+            <p>Send another VOD (up to 30 minutes of video) and get a detailed breakdown of what to fix, on top of your session. Members only.</p>
             <div class="row"><span class="price-block"><span class="was">$7</span><span><span class="price">$5</span> <span class="off-badge">25% off</span></span></span><a class="btn btn-ghost btn-sm" href="https://buy.stripe.com/fZu9AS1ImaGYeojaK9gYU0d" target="_blank" rel="noopener">Add VOD review</a></div>
           </div>
         </div>
@@ -464,7 +518,7 @@ summary{align-items:center}
       <div class="faq reveal">
         <details><summary>What happens after I pay?</summary><p>After checkout, <b>screenshot your Stripe confirmation and send it in a Discord #support ticket</b> — that's how your session gets booked. Your requested date and time are confirmed in the ticket, you send your VOD, and we meet for the live session.</p></details>
         <details><summary>When are sessions available?</summary><p>Weekdays after 3 PM Central Time, with flexible weekend times. Pick your preferred date and time when booking — it's confirmed in your Discord ticket.</p></details>
-        <details><summary>How do I send my VOD?</summary><p>Upload your gameplay to YouTube (unlisted is fine) and drop the link in your ticket before the session. Recent fights where you felt stuck are the most useful.</p></details>
+        <details><summary>How do I send my VOD?</summary><p>Upload your gameplay to YouTube (unlisted is fine) and drop the link in your ticket before the session. <b>Your VOD video can be up to 30 minutes long on every plan</b> — recent fights where you felt stuck are the most useful.</p></details>
         <details><summary>What version and kits do you coach?</summary><p>Modern PvP (1.21.1+) — Sword, Crystal, Spear/Mace, and UHC.</p></details>
         <details><summary>I'm a beginner. Is this for me?</summary><p>Yes. Sessions are built around your level, whether you're learning the basics or pushing for a higher tier.</p></details>
         <details><summary>How does the member discount work?</summary><p>Fire Aspect members get 5% off coaching with a member code shared in Discord. Enter it at Stripe checkout — promo codes are accepted on every plan.</p></details>
@@ -617,6 +671,7 @@ summary{align-items:center}
         <label for="r-plan">Plan purchased <span class="req">*</span></label>
         <select id="r-plan" name="plan">
           <option value="">Select your plan</option>
+          <option>30 Minute VOD Review — $5</option>
           <option>30 Minute PvP Coaching — $9</option>
           <option>45 Minute PvP Coaching + VOD Review — $15</option>
           <option>1 Hour PvP Coaching + VOD Review — $19</option>
