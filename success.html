@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking confirmed — Aspect PvP Coaching</title>
+<meta name="robots" content="noindex">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{background:#07090d;color:#f2f3f5;min-height:100vh;display:grid;place-items:center;padding:24px;line-height:1.6}
+.card{max-width:520px;width:100%;background:#0d1117;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:36px 32px;text-align:center}
+h1{font-size:28px;letter-spacing:-.02em;margin-bottom:10px}
+p{color:#9aa3ae;font-size:15.5px}
+.code{font-size:clamp(24px,6vw,34px);font-weight:800;letter-spacing:.06em;background:#07090d;border:1px dashed rgba(95,179,166,.6);border-radius:14px;padding:20px 12px;margin:24px 0 8px;color:#5fb3a6;word-break:break-all}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;background:#5fb3a6;color:#06231f;text-decoration:none;margin:6px 4px 0}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.25);color:#f2f3f5}
+.steps{text-align:left;color:#9aa3ae;font-size:15px;margin:22px 0 4px;padding-left:20px;display:grid;gap:8px}
+.steps b{color:#f2f3f5}
+#status{margin-top:18px}
+input{width:100%;background:#07090d;border:1px solid rgba(255,255,255,.25);border-radius:10px;color:#f2f3f5;padding:12px 14px;font-size:15px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>You're booked 🎓</h1>
+  <p id="planLine">Payment received. Here's your booking code:</p>
+  <div class="code" id="codeBox">Loading your code…</div>
+  <button type="button" class="btn" id="copyBtn" style="display:none">Copy code</button>
+  <ol class="steps">
+    <li>Save this code — it's your <b>proof of purchase</b>, and it works <b>once</b>.</li>
+    <li>Open a ticket in <b>#support</b> in the Discord.</li>
+    <li>Send the code there. We check it against paid bookings and confirm your session.</li>
+  </ol>
+  <a class="btn btn-ghost" href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener">Open the Discord</a>
+  <p id="status"></p>
+  <div id="lookup" style="display:none">
+    <p>Code not showing? Enter the email you booked with:</p>
+    <input id="emailInput" type="email" placeholder="you@example.com" autocomplete="email">
+    <button type="button" class="btn" id="lookupBtn">Find my code</button>
+  </div>
+</div>
+<script>
+(function(){
+  var params=new URLSearchParams(location.search);
+  var saved=null;
+  try{saved=JSON.parse(localStorage.getItem('coachingBooking')||'null');}catch(_){}
+  var bookingId=params.get('booking_id')||(saved&&saved.booking_id)||'';
+  var email=params.get('email')||(saved&&saved.email)||'';
+  var codeBox=document.getElementById('codeBox'),status=document.getElementById('status'),
+      copyBtn=document.getElementById('copyBtn'),lookup=document.getElementById('lookup'),tries=0,code='';
+  if(saved&&saved.plan)document.getElementById('planLine').textContent='Payment received for '+saved.plan+'. Here\'s your booking code:';
+  function show(c){
+    code=c;codeBox.textContent=c;copyBtn.style.display='';lookup.style.display='none';
+    status.textContent='Screenshot it too, just in case.';
+  }
+  function poll(){
+    if(!bookingId||!email){codeBox.textContent='—';lookup.style.display='block';
+      status.textContent='We could not find your booking on this device. Enter your booking email below, or send your Stripe receipt in a Discord #support ticket.';return;}
+    fetch('https://blockmate-pjvm.onrender.com/coaching-code?booking_id='+encodeURIComponent(bookingId)+'&email='+encodeURIComponent(email))
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(j.code){show(j.code);return;}
+      tries++;
+      if(tries<40){codeBox.textContent='Confirming payment…';status.textContent='This can take a few seconds after checkout.';setTimeout(poll,3000);}
+      else{codeBox.textContent='—';lookup.style.display='block';
+        status.textContent='Still confirming. Wait a minute and refresh, or send your Stripe receipt in a Discord #support ticket.';}
+    }).catch(function(){tries++;if(tries<40)setTimeout(poll,3000);});
+  }
+  copyBtn.addEventListener('click',function(){
+    if(navigator.clipboard)navigator.clipboard.writeText(code);
+    copyBtn.textContent='Copied ✓';setTimeout(function(){copyBtn.textContent='Copy code';},2000);
+  });
+  document.getElementById('lookupBtn').addEventListener('click',function(){
+    email=document.getElementById('emailInput').value.trim();tries=0;poll();
+  });
+  poll();
+})();
+</script>
+</body>
+</html>
