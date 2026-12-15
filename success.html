@@ -17,19 +17,27 @@ p{color:#9aa3ae;font-size:15.5px}
 .steps{text-align:left;color:#9aa3ae;font-size:15px;margin:22px 0 4px;padding-left:20px;display:grid;gap:8px}
 .steps b{color:#f2f3f5}
 #status{margin-top:18px}
+@media(max-width:640px){body{padding-top:150px}}
 input{width:100%;background:#07090d;border:1px solid rgba(255,255,255,.25);border-radius:10px;color:#f2f3f5;padding:12px 14px;font-size:15px;margin-top:10px}
+
+#bookingCodeBadge{position:fixed;top:14px;right:14px;z-index:999;max-width:min(320px,calc(100vw - 28px));background:rgba(13,17,23,.96);border:1px dashed rgba(95,179,166,.7);border-radius:12px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.45);display:none;text-align:left}
+#bookingCodeBadge.show{display:block}
+#bookingCodeBadge .bc-label{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5fb3a6}
+#bookingCodeBadge .bc-code{font-size:19px;font-weight:800;letter-spacing:.05em;color:#f2f3f5;word-break:break-all;line-height:1.3}
+#bookingCodeBadge .bc-note{font-size:12px;color:#9aa3ae;line-height:1.45}
 </style>
 </head>
 <body>
+<div id="bookingCodeBadge" role="status" aria-label="Your booking code"><div class="bc-label">Your booking code</div><div class="bc-code"></div><div class="bc-note">📸 Screenshot this code and send the screenshot in your Discord #support ticket.</div></div>
 <div class="card">
   <h1>You're booked 🎓</h1>
   <p id="planLine">Payment received. Here's your booking code:</p>
   <div class="code" id="codeBox">Loading your code…</div>
   <button type="button" class="btn" id="copyBtn" style="display:none">Copy code</button>
   <ol class="steps">
-    <li>Save this code — it's your <b>proof of purchase</b>, and it works <b>once</b>.</li>
+    <li><b>Screenshot this code</b> — it's your <b>proof of purchase</b>, it works <b>once</b>, and it stays floating in the <b>top corner of this site for the next 12 hours</b>.</li>
     <li>Open a ticket in <b>#support</b> in the Discord.</li>
-    <li>Send the code there. We check it against paid bookings and confirm your session.</li>
+    <li>Send the <b>screenshot of your code</b> there. We check it against paid bookings and confirm your session.</li>
   </ol>
   <a class="btn btn-ghost" href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener">Open the Discord</a>
   <p id="status"></p>
@@ -49,10 +57,23 @@ input{width:100%;background:#07090d;border:1px solid rgba(255,255,255,.25);borde
   var codeBox=document.getElementById('codeBox'),status=document.getElementById('status'),
       copyBtn=document.getElementById('copyBtn'),lookup=document.getElementById('lookup'),tries=0,code='';
   if(saved&&saved.plan)document.getElementById('planLine').textContent='Payment received for '+saved.plan+'. Here\'s your booking code:';
+  function badge(c){
+    var b=document.getElementById('bookingCodeBadge');
+    b.querySelector('.bc-code').textContent=c;b.classList.add('show');
+  }
   function show(c){
     code=c;codeBox.textContent=c;copyBtn.style.display='';lookup.style.display='none';
-    status.textContent='Screenshot it too, just in case.';
+    // Keep the code floating top-corner on the site for 12 hours
+    try{var prev2=JSON.parse(localStorage.getItem('coachingCode')||'null');
+      var exp=(prev2&&prev2.code===c&&prev2.expires&&Date.now()<prev2.expires)?prev2.expires:Date.now()+12*60*60*1000;
+      localStorage.setItem('coachingCode',JSON.stringify({code:c,expires:exp}));}catch(_){}
+    badge(c);
+    status.textContent='📸 Screenshot this code and send the screenshot in your Discord #support ticket. It stays in the top corner of this site for 12 hours.';
   }
+  // If a code was already saved and hasn't expired, show the badge right away
+  try{var prev=JSON.parse(localStorage.getItem('coachingCode')||'null');
+    if(prev&&prev.code&&prev.expires&&Date.now()<prev.expires)badge(prev.code);
+    else if(prev)localStorage.removeItem('coachingCode');}catch(_){}
   function poll(){
     if(!bookingId||!email){codeBox.textContent='—';lookup.style.display='block';
       status.textContent='We could not find your booking on this device. Enter your booking email below, or send your Stripe receipt in a Discord #support ticket.';return;}
