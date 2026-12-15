@@ -321,6 +321,33 @@ footer{padding:72px 0 44px}
 @media(max-width:640px){.wrap{padding:0 20px}.hero{padding:56px 0 48px}.plans{gap:18px}.plan{padding:26px 22px}.member-main,.addon{padding:26px 22px}.step{padding:26px 22px}}
 @media(max-width:540px){.step+.step{border-top:1px solid var(--line)}}
 
+/* Shape polish Dec 15: one radius system, aligned equal-height cards */
+:root{--radius:16px;--radius-sm:10px}
+.btn,.discord-icon-link,.close-x,.star-btn,.field input,.field select,.field textarea,.form-error,.monogram{border-radius:var(--radius-sm)}
+.coach-card,.step,.notice,.plan,.member-main,.addon,.reviews-empty,.review-card,.refund-card,.discord-required,.modal,#cookieBar,.video-slot{border-radius:var(--radius)}
+.notice{border-left:1px solid var(--line);box-shadow:inset 3px 0 0 var(--accent)}
+.coach-card,.plan,.step,.member-main,.addon,.review-card,.refund-card{box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.plans,.steps,.member-grid,.review-grid,.refund-grid,.wins-grid{align-items:stretch}
+.plan,.step,.review-card,.refund-card,.win-slot{height:100%}
+.plan .tag{min-height:16px}
+.plan h3{min-height:2.7em}
+.price-row{min-height:38px;align-items:center}
+.value-note{min-height:22px}
+.step{display:flex;flex-direction:column}
+.step p{flex:1}
+.member-main{display:flex;flex-direction:column}
+.member-main ul{flex:1}
+.member-main .btn{align-self:flex-start}
+.addons{grid-template-rows:1fr 1fr}
+.addon{height:100%}
+.addon .row{margin-top:auto}
+.win-slot{display:flex;flex-direction:column}
+.video-slot{flex:1;background:var(--panel);border-style:solid;border-color:var(--line);padding:24px;text-align:center}
+.discord-required{align-items:center}
+.hero-cta .btn{min-height:48px}
+@media(max-width:960px){.plan h3{min-height:0}}
+@media(max-width:640px){.member-main .btn{align-self:stretch}.price-row{min-height:0}}
+
 </style>
 </head>
 <body>
