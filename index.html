@@ -229,7 +229,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 40p
 html,body{overflow-x:hidden}
 .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
 .hero-grid>*{min-width:0}
-.coach-card{line-height:1.65;align-self:start;width:100%}
+.coach-card{line-height:1.65;align-self:stretch;width:100%}
 .coach-card p{line-height:1.65;overflow-wrap:break-word}
 .avail{line-height:1.55}
 .avail span:last-child{min-width:0}
@@ -259,6 +259,30 @@ summary{align-items:center}
  .modal{max-height:94vh;padding:22px 18px}
  .sale-bar{padding:8px 12px}
 }
+
+/* Discord / notices / refund / privacy gate */
+.discord-icon{width:22px;height:17px;flex:none}
+.discord-btn{gap:9px}
+.discord-btn .discord-icon{color:#8b9cf9}
+.discord-icon-link{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line2);border-radius:8px;color:#8b9cf9}
+.discord-icon-link:hover{border-color:#5865f2;color:#aab4ff}
+.discord-required{margin-top:22px;border:1px solid rgba(88,101,242,.55);background:rgba(88,101,242,.12);border-radius:var(--radius);padding:16px 18px;display:flex;gap:14px;align-items:flex-start;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:620px}
+.discord-required .discord-icon{width:28px;height:22px;color:#8b9cf9;margin-top:2px}
+.discord-required b{color:var(--text)}
+.discord-required a{color:#aab4ff;font-weight:600}
+.coach-card{display:flex;flex-direction:column}
+.coach-card .avail{margin-top:auto;padding-top:16px}
+.coach-card p{margin-bottom:18px}
+.refund-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:900px}
+@media(max-width:700px){.refund-grid{grid-template-columns:1fr}}
+.refund-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.refund-card h3{font-size:16px;margin-bottom:8px}
+.refund-card p{color:var(--muted);font-size:14.5px;line-height:1.6}
+.refund-card b{color:var(--text)}
+#privacyGate{z-index:130}
+#privacyModal{z-index:140}
+#privacyGate .modal{max-width:480px}
+#privacyGate .fine a{color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -269,6 +293,7 @@ summary{align-items:center}
     <a class="brand" href="#top">Aspect<small>PvP Coaching</small></a>
     <nav class="nav-links">
       <a href="#how">How it works</a><a href="#plans">Plans</a><a href="#membership">Membership</a><a href="#reviews">Reviews</a><button type="button" class="linklike privacy-open">Privacy Policy</button><a href="#faq">FAQ</a>
+      <a class="discord-icon-link" href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener" aria-label="Join Aspect's Discord" title="Join the Discord"><svg class="discord-icon" viewBox="0 0 127.14 96.36" aria-hidden="true" focusable="false"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg></a>
       <a class="btn btn-primary btn-sm" href="#plans">Book a session</a>
     </nav>
   </div>
@@ -283,8 +308,9 @@ summary{align-items:center}
         <p class="lede" style="font-size:15px;margin-top:-14px;color:var(--muted)">Always one-on-one — no group scaling, full attention on your gameplay.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#plans">Book a session</a>
-          <a class="btn btn-ghost" href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener">Join the Discord</a>
+          <a class="btn btn-ghost discord-btn" href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener"><svg class="discord-icon" viewBox="0 0 127.14 96.36" aria-hidden="true" focusable="false"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>Join the Discord</a>
         </div>
+        <div class="discord-required"><svg class="discord-icon" viewBox="0 0 127.14 96.36" aria-hidden="true" focusable="false"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg><span><b>Discord is required for coaching.</b> Sessions are scheduled and confirmed in Discord — join the server before booking. No Discord = no way to lock in your session. <a href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener">Join here</a>.</span></div>
         <div class="ranks"><div class="rank"><b>HT3</b><span>Top tier</span></div></div>
       </div>
       <div class="coach-card">
@@ -449,6 +475,21 @@ summary{align-items:center}
     </div>
   </section>
 
+  <section id="refunds">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="kicker">Refunds</div><h2>Refund policy</h2>
+      <p>Simple and fair — if coaching hasn't happened, you shouldn't be out of pocket.</p></div>
+      <div class="refund-grid reveal">
+        <div class="refund-card"><h3>Full refund before your session</h3><p>Cancel any time <b>before your session starts</b> and you get a <b>full refund</b> to your original payment method. Message in your Discord #support ticket with your confirmation screenshot.</p></div>
+        <div class="refund-card"><h3>Rescheduling is free</h3><p>Life happens. Message in your ticket <b>before your session time</b> and we'll move you to a new slot at no cost — no need to refund and rebook.</p></div>
+        <div class="refund-card"><h3>If we cancel, you choose</h3><p>If Aspect has to cancel or can't make your confirmed time, you pick: a <b>full refund</b> or a priority reschedule at a time that works for you.</p></div>
+        <div class="refund-card"><h3>After a session / no-shows</h3><p>Once a session has taken place it isn't refundable — the coaching time was delivered. If you <b>no-show without messaging ahead</b>, the session counts as used. Message first and we'll reschedule instead.</p></div>
+        <div class="refund-card"><h3>Membership &amp; add-ons</h3><p>Fire Aspect can be <b>cancelled anytime</b> and stays active until the end of the paid month. Unused add-ons (Bring a Friend, Extra VOD Review) are refundable before they're used.</p></div>
+        <div class="refund-card"><h3>How refunds are paid</h3><p>Approved refunds go back through <b>Stripe to your original payment method</b>. Bank processing usually takes a few business days after we approve it in your ticket.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="terms">
     <div class="wrap">
       <div class="sec-head reveal"><div class="kicker">Terms</div><h2>Booking terms</h2></div>
@@ -456,7 +497,7 @@ summary{align-items:center}
         <p><b>Booking.</b> A session is booked once your Stripe confirmation screenshot is received in a Discord #support ticket and a time is confirmed there.</p>
         <p><b>Rescheduling.</b> Need to move your session? Message in your ticket ahead of time and we'll find a new slot.</p>
         <p><b>No-shows.</b> If you don't show up and didn't message ahead, the session counts as used.</p>
-        <p><b>Refunds.</b> Refunds are available before your session starts. Once a session has taken place, it's not refundable.</p>
+        <p><b>Refunds.</b> Full refund any time before your session starts; free rescheduling if you message ahead. See the <a href="#refunds" style="color:var(--accent);font-weight:600">refund policy</a> above for the full details.</p>
         <p><b>Membership.</b> Fire Aspect is $5/month, renews automatically, and can be cancelled anytime.</p>
         <p><b>Conduct.</b> Be respectful during sessions and in the Discord. Coaching is for improving your own gameplay.</p>
       </div>
@@ -473,7 +514,7 @@ summary{align-items:center}
       </div>
       <nav class="foot-links">
         <a href="#plans">Plans</a><a href="#membership">Membership</a>
-        <a href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener">Discord</a>
+        <a href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener" aria-label="Join Aspect's Discord"><svg class="discord-icon" viewBox="0 0 127.14 96.36" aria-hidden="true" focusable="false"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>&nbsp;Discord</a>
         <a href="https://www.youtube.com/@CallMeAspectOfficial" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.instagram.com/callmeaspect_" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.twitch.tv/callmeaspect" target="_blank" rel="noopener">Twitch</a>
@@ -493,6 +534,7 @@ summary{align-items:center}
       <button type="button" class="close-x" id="modalClose" aria-label="Close">✕</button>
     </div>
     <p class="sub" id="modalPlan"></p>
+    <div class="discord-required" style="margin:0 0 20px"><svg class="discord-icon" viewBox="0 0 127.14 96.36" aria-hidden="true" focusable="false"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg><span><b>Discord required:</b> after paying, send your confirmation screenshot in a Discord #support ticket. <a href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener">Join the Discord</a> first if you haven't.</span></div>
     <form id="bookingForm" novalidate>
       <div class="form-error" id="formError"></div>
       <div class="field">
@@ -600,6 +642,17 @@ summary{align-items:center}
       <p class="fine">Reviews are checked against Stripe before posting, so yours may take a little while to appear.</p>
     </form>
     <div class="review-done" id="reviewDone" style="display:none"></div>
+  </div>
+</div>
+
+<!-- Privacy accept gate: shown on every entry -->
+<div class="modal-backdrop open" id="privacyGate" role="dialog" aria-modal="true" aria-labelledby="privacyGateTitle">
+  <div class="modal">
+    <div class="modal-head"><h3 id="privacyGateTitle">Before you book</h3></div>
+    <p class="sub">Quick heads-up: booking details you enter are sent to the coach so your session can be scheduled in Discord. Payments are handled by Stripe — this site never sees your card. No tracking or advertising cookies.</p>
+    <p class="sub" style="margin-bottom:20px"><b>Discord is required for coaching</b> — sessions are confirmed there. Read the full <button type="button" class="linklike privacy-open" style="color:var(--accent);font-weight:600">Privacy Policy</button>, then accept to continue.</p>
+    <button type="button" class="btn btn-primary" id="privacyAccept">I accept — continue</button>
+    <p class="fine">You'll see this each time you visit, so it's always clear.</p>
   </div>
 </div>
 
@@ -763,6 +816,16 @@ summary{align-items:center}
     setTimeout(tick,1000);
   }
   tick();
+})();
+
+// Privacy accept gate — every entry, no storage
+(function(){
+  var gate=document.getElementById('privacyGate');
+  document.body.style.overflow='hidden';
+  document.getElementById('privacyAccept').addEventListener('click',function(){
+    gate.classList.remove('open');document.body.style.overflow='';
+  });
+  gate.addEventListener('click',function(e){e.stopPropagation();});
 })();
 // Cookie consent (remembers choice in localStorage)
 (function(){
