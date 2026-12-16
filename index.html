@@ -947,7 +947,7 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:700}
 <!-- Cookie consent -->
 <div id="cookieBar" role="dialog" aria-label="Cookie consent">
   <h3>We value your privacy</h3>
-  <p>We only store your cookie choice on this device — no tracking or advertising cookies. See our <button type="button" class="linklike privacy-open">Privacy Policy</button>.</p>
+  <p>We store your cookie choice on this device and use no advertising or tracking cookies. To count unique visitors, our server hashes your IP address as described in our <button type="button" class="linklike privacy-open">Privacy Policy</button>.</p>
   <div class="cookie-btns">
     <button type="button" class="btn btn-primary" id="cookieAccept">Accept</button>
     <button type="button" class="btn btn-ghost" id="cookieDecline">Decline</button>
@@ -962,11 +962,13 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:700}
       <button type="button" class="close-x" id="privacyClose" aria-label="Close">✕</button>
     </div>
     <div class="privacy-body">
+      <p><b>Last updated:</b> December 16, 2026.</p>
       <p><b>What we collect.</b> When you book, we collect your Minecraft username, Discord username, email, preferred date and time, gamemode, region, and anything you write in the practice-notes box.</p>
+      <p><b>Website visitor counting.</b> When you visit this website, our server receives your visitor IP address so it can count unique visitors. The IP address is converted into a one-way hashed identifier, and the raw IP address is not stored in the visitor counter. The hashed identifiers and aggregate counts are kept only in server memory and are cleared when the server restarts or is redeployed. They are used only to produce aggregate visitor counts, not for advertising or cross-site tracking, and they are not sold or shared for those purposes. People sharing the same household or network IP address may be counted as one visitor.</p>
       <p><b>How it's used.</b> Your booking details are saved on our booking server so your session can be scheduled and your booking code can be verified. We don't sell your data or use it for advertising.</p>
       <p><b>Reviews.</b> If you submit a review, your name, star rating, review text, plan, checkout email, and optional Discord username are sent to the coach's email via FormSubmit. Reviews are published only after the checkout email is verified against a Stripe purchase. Your email is never published.</p>
       <p><b>Payments.</b> All payments are processed by Stripe. This site never sees or stores your card details.</p>
-      <p><b>Cookies.</b> Stored on your device (localStorage): your cookie-consent choice, and after a purchase your booking code for 12 hours so you can screenshot it. There are no tracking or advertising cookies.</p>
+      <p><b>Cookies and browser storage.</b> Stored on your device: your cookie-consent choice, a session marker that your visit was counted, and after a purchase your booking code for 12 hours so you can screenshot it. There are no advertising or tracking cookies; unique visitors are counted with the hashed-IP method described above.</p>
       <p><b>Your data, your call.</b> Want your booking details deleted? Email <a href="mailto:linkerdontreply@gmail.com">linkerdontreply@gmail.com</a> and we'll remove them.</p>
       <p><b>Contact.</b> Questions about privacy: linkerdontreply@gmail.com.</p>
     </div>
@@ -1121,6 +1123,14 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:700}
   }
   tick();
 })();
+
+// Unique-visitor count: one ping per browser session; server stores only a hashed IP identifier
+try{
+  if(window.fetch&&!sessionStorage.getItem('aspect-visit')){
+    sessionStorage.setItem('aspect-visit','1');
+    fetch('https://blockmate-pjvm.onrender.com/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:'coaching'})}).catch(function(){});
+  }
+}catch(_){}
 
 // Privacy accept gate — every entry, no storage
 (function(){
