@@ -8,25 +8,33 @@
 <meta property="og:description" content="One-on-one Minecraft PvP coaching, Blockmate, and everything Aspect in one place.">
 <meta property="og:image" content="https://callmeaspect.net/aspect.jpg">
 <meta property="og:url" content="https://callmeaspect.net/">
-<link rel="icon" href="aspect.jpg"><link rel="stylesheet" href="style.css?v=5">
+<link rel="icon" href="aspect.jpg"><link rel="stylesheet" href="style.css?v=6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CallMeAspect","url":"https://callmeaspect.net/","author":{"@type":"Person","name":"Aspect","sameAs":["https://www.youtube.com/@CallMeAspectOfficial","https://www.instagram.com/callmeaspect_","https://www.instagram.com/blockmate.ai"]}}</script>
 </head><body>
 <div id="bookingCodeBadge" role="status"><span class="tag">Your booking code</span><div class="bc-code" style="font-weight:800;font-size:19px"></div><div class="muted" style="font-size:13px">Screenshot this code and send it in your Discord #support ticket.</div></div>
+
 <header><div class="wrap"><nav>
-<a class="brand" href="/">CALLME<span>ASPECT</span></a>
-<div class="navlinks"><a href="#about">About</a><a href="#coaching">Coaching</a><a href="#blockmate">Blockmate</a><a href="#links">Links</a><a href="#faq">FAQ</a></div>
-<a class="btn primary" href="#coaching" style="--accent:#8b7cff;padding:10px 18px">Book coaching</a>
+<a class="brand" href="#home" data-tab-link="home">CALLME<span>ASPECT</span></a>
+<a class="btn primary" href="#coaching" data-tab-link="coaching" style="--accent:#22d3ee">Book coaching</a>
 </nav></div></header>
-<div class="tabbar"><div class="wrap"><div class="tabs">
-<a href="#about">About</a><a href="#coaching">Coaching</a><a href="#blockmate">Blockmate</a><a href="#links">Links</a><a href="#faq">FAQ</a>
+
+<div class="tabbar"><div class="wrap">
+<div class="tabs" role="tablist" aria-label="Site sections">
+<button type="button" role="tab" id="tab-home" data-tab="home" aria-controls="panel-home" aria-selected="true">Home</button>
+<button type="button" role="tab" id="tab-about" data-tab="about" aria-controls="panel-about" aria-selected="false" tabindex="-1">About</button>
+<button type="button" role="tab" id="tab-coaching" data-tab="coaching" aria-controls="panel-coaching" aria-selected="false" tabindex="-1">Coaching</button>
+<button type="button" role="tab" id="tab-blockmate" data-tab="blockmate" aria-controls="panel-blockmate" aria-selected="false" tabindex="-1">Blockmate</button>
+<button type="button" role="tab" id="tab-links" data-tab="links" aria-controls="panel-links" aria-selected="false" tabindex="-1">Links</button>
+<button type="button" role="tab" id="tab-faq" data-tab="faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1">FAQ</button>
 </div></div></div>
 
-<section class="hero"><div class="wrap"><div class="hero-grid">
-<div>
+<main>
+<section class="hero panel active" id="panel-home" role="tabpanel" aria-labelledby="tab-home" data-panel="home"><div class="wrap"><div class="hero-grid">
+<div class="panel-anim">
 <div class="eyebrow">PvP Coach · Startup Founder</div>
 <h1>CallMeAspect.</h1>
 <p class="lead">Minecraft PvP coach and startup founder. I teach players how to actually win fights, and I'm building Blockmate — an AI that joins your Minecraft world like a real player.</p>
-<div class="actions"><a class="btn primary" href="#coaching">Book coaching</a><a class="btn" href="#blockmate">See Blockmate</a></div>
+<div class="actions"><a class="btn primary" href="#coaching" data-tab-link="coaching">Book coaching</a><a class="btn" href="#blockmate" data-tab-link="blockmate">See Blockmate</a></div>
 <div class="stats">
 <div class="stat"><b>100+</b><span>people taught</span></div>
 <div class="stat"><b>1-on-1</b><span>every session</span></div>
@@ -36,7 +44,7 @@
 <div class="photo-card"><img class="photo" src="aspect.png" width="220" height="220" alt="Aspect"><div class="photo-cap"><strong>Aspect</strong><span>PvP Coach · Founder</span></div></div>
 </div></div></section>
 
-<section class="about" id="about"><div class="wrap reveal">
+<section class="about panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" data-panel="about" hidden><div class="wrap">
 <div class="eyebrow">About</div><h2>Who is Aspect?</h2>
 <p class="lead">I'm Aspect — a Minecraft PvP coach, content creator, and startup founder. I coach Diamond SMP, Diamond Pot, Neth Pot, and Spear + Mace, and I founded Blockmate to change how people play Minecraft with AI.</p>
 <div class="grid">
@@ -45,23 +53,18 @@
 <div class="card"><span class="tag">Creator</span><h3>Content creator</h3><p>PvP clips and coaching content on Instagram and YouTube. Fresh win clips coming soon.</p></div>
 </div></div></section>
 
-<section class="coaching" id="coaching"><div class="wrap reveal">
+<section class="coaching panel" id="panel-coaching" role="tabpanel" aria-labelledby="tab-coaching" data-panel="coaching" hidden><div class="wrap">
 <div class="eyebrow">Coaching</div><h2>Train with Aspect. One on one.</h2>
-<p class="lead">Over 100 people taught. Your gamemode, your fights, your mistakes — reviewed directly with me. We fix what's costing you wins and build a practice plan you can actually follow.</p>
-<p class="muted" style="margin-top:14px">Diamond SMP · Diamond Pot · Neth Pot · Spear + Mace. Sessions scheduled weekdays after 3 PM Central. Book here, pay with Stripe, screenshot your booking code, confirm in Discord #support.</p>
+<p class="lead">Over 100 people taught. Your gamemode, your fights, your mistakes — reviewed directly with me.</p>
+<p class="muted" style="margin-top:10px">Diamond SMP · Diamond Pot · Neth Pot · Spear + Mace · Weekdays after 3 PM Central · Book here, pay with Stripe, screenshot your booking code, confirm in Discord #support.</p>
 <div class="plans">
 <div class="plan"><span class="tag">Live</span><h3>30 Minutes</h3><div class="price">$9</div><ul><li>One-on-one live session</li><li>Focused fight breakdown</li><li>Practice plan to take away</li></ul><button class="btn book-btn" data-plan="30 Minute PvP Coaching — $9" data-link="https://buy.stripe.com/9B6bJ02Mq2as7ZV5pPgYU04">Book 30 minutes</button></div>
 <div class="plan featured"><span class="tag">Most popular</span><h3>45 Minutes + VOD</h3><div class="price">$15</div><ul><li>One-on-one live session</li><li>VOD review of your gameplay</li><li>Practice plan to take away</li></ul><button class="btn primary book-btn" data-plan="45 Minute PvP Coaching + VOD Review — $15" data-link="https://buy.stripe.com/8x200iaeS16odkfbOdgYU05">Book 45 minutes</button></div>
 <div class="plan"><span class="tag">Deep dive</span><h3>1 Hour + VOD</h3><div class="price">$19</div><ul><li>Full one-on-one session</li><li>VOD review of your gameplay</li><li>Drill, retest, and refine</li></ul><button class="btn book-btn" data-plan="1 Hour PvP Coaching + VOD Review — $19" data-link="https://buy.stripe.com/fZu7sKgDgeXe2FBf0pgYU06">Book 1 hour</button></div>
 </div>
-<div class="grid">
-<div class="card"><h3>1. Book here</h3><p>Pick a plan and add your username, Discord, email, and preferred time.</p></div>
-<div class="card"><h3>2. Pay with Stripe</h3><p>Checkout is handled by Stripe. Your booking code appears after payment.</p></div>
-<div class="card"><h3>3. Confirm in Discord</h3><p>Screenshot your code and open a #support ticket to lock in your session.</p></div>
-</div>
 </div></section>
 
-<section class="blockmate" id="blockmate"><div class="wrap reveal">
+<section class="blockmate panel" id="panel-blockmate" role="tabpanel" aria-labelledby="tab-blockmate" data-panel="blockmate" hidden><div class="wrap">
 <div class="eyebrow">Blockmate</div><h2>An AI that joins your world.</h2>
 <p class="lead">Blockmate is an AI companion that joins your Minecraft server like a real player. No download, no mod, nothing installs. Talk to him in normal words — he builds, gathers, crafts, fights, and remembers you.</p>
 <div class="grid">
@@ -72,7 +75,7 @@
 <div class="actions"><a class="btn primary" href="https://playblockmate.com" target="_blank" rel="noopener">playblockmate.com</a><a class="btn" href="https://www.instagram.com/blockmate.ai" target="_blank" rel="noopener">@blockmate.ai</a></div>
 </div></section>
 
-<section class="links" id="links"><div class="wrap reveal">
+<section class="links panel" id="panel-links" role="tabpanel" aria-labelledby="tab-links" data-panel="links" hidden><div class="wrap">
 <div class="eyebrow">Links</div><h2>Find Aspect</h2>
 <div class="linkgrid">
 <a href="https://www.youtube.com/@CallMeAspectOfficial" target="_blank" rel="noopener"><strong>YouTube</strong><span>@CallMeAspectOfficial</span></a>
@@ -80,10 +83,10 @@
 <a href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener"><strong>Discord</strong><span>Aspect's Army — support in #support</span></a>
 <a href="https://playblockmate.com" target="_blank" rel="noopener"><strong>Blockmate</strong><span>playblockmate.com</span></a>
 <a href="https://www.instagram.com/blockmate.ai" target="_blank" rel="noopener"><strong>Blockmate Instagram</strong><span>@blockmate.ai</span></a>
-<a href="#coaching"><strong>Coaching</strong><span>Book a one-on-one session</span></a>
+<a href="#coaching" data-tab-link="coaching"><strong>Coaching</strong><span>Book a one-on-one session</span></a>
 </div></div></section>
 
-<section class="faq" id="faq"><div class="wrap reveal">
+<section class="faq panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" data-panel="faq" hidden><div class="wrap">
 <div class="eyebrow">FAQ & Support</div><h2>Questions</h2>
 <details><summary>Is coaching one-on-one?</summary><p>Yes. Every session is one-on-one with Aspect. There are no group classes.</p></details>
 <details><summary>How does booking work?</summary><p>Book through this site, pay with Stripe, then screenshot your booking code and send it in a Discord #support ticket to confirm your session time. Bookings made outside the site flow do not generate a booking code.</p></details>
@@ -93,19 +96,23 @@
 <details><summary>Where do I get support?</summary><p>Open a ticket in #support in the Discord. Bring your booking code screenshot for coaching bookings.</p></details>
 <div class="actions"><a class="btn primary" href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener">Join the Discord</a></div>
 </div></section>
-
-<section class="policy" id="policy"><div class="wrap reveal">
-<div class="eyebrow">Policy</div><h2>The fine print</h2>
-<p class="lead">Payments are handled by Stripe. Coaching does not guarantee any rank or tier. Minors need guardian permission. Not affiliated with Mojang or Microsoft.</p>
-<div class="actions"><a class="btn" href="policy.html">Coaching policy</a><a class="btn" href="privacy.html">Privacy</a><a class="btn" href="terms.html">Terms</a></div>
-</div></section>
+</main>
 
 <footer><div class="wrap"><div class="foot">
-<div><strong style="color:#fff">CALLMEASPECT</strong><br>PvP coach. Startup founder.<br>Not affiliated with Mojang or Microsoft.</div>
-<div><a href="#about">About</a><a href="#coaching">Coaching</a><a href="#blockmate">Blockmate</a><a href="#faq">FAQ</a></div>
-<div><a href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener">Discord</a><a href="https://www.instagram.com/callmeaspect_" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@CallMeAspectOfficial" target="_blank" rel="noopener">YouTube</a><a href="https://playblockmate.com" target="_blank" rel="noopener">Blockmate</a></div>
-<div><a href="policy.html">Policy</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+<span><strong style="color:#fff">CALLMEASPECT</strong> · PvP coach · Startup founder · Not affiliated with Mojang or Microsoft</span>
+<nav class="footlinks" aria-label="Legal">
+<a href="policy.html">Policy</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a>
+<button type="button" id="cookieSettings" class="foot-btn">Cookie settings</button>
+</nav>
 </div></div></footer>
+
+<div id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+<div class="cookie-text"><strong>Cookies on this site</strong>
+<p>We use essential storage so booking works, and — only if you accept — anonymous visit counting. No ads, no selling your data. Read the <a href="cookies.html">Cookies Policy</a> and <a href="privacy.html">Privacy Policy</a>.</p></div>
+<div class="cookie-actions">
+<button type="button" class="btn" id="cookieDecline">Decline</button>
+<button type="button" class="btn primary" id="cookieAccept" style="--accent:#22d3ee">Accept</button>
+</div></div>
 
 <div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 <div class="modal-box">
@@ -122,8 +129,8 @@
 <label for="f-notes">Practice notes (optional)</label><textarea id="f-notes" rows="3"></textarea>
 <div id="formError"></div>
 <button class="btn primary" id="continueBtn" type="submit" style="--accent:#22d3ee;width:100%;margin-top:22px">Continue to checkout</button>
-<p class="muted" style="font-size:13px;margin-top:12px">Payments are handled by Stripe. By booking you agree to the <a href="policy.html">policy</a> and <a href="terms.html">terms</a>. Minors need guardian permission.</p>
+<p class="muted" style="font-size:13px;margin-top:12px">Payments are handled by Stripe. By booking you agree to the <a href="policy.html">policy</a>, <a href="privacy.html">privacy policy</a> and <a href="terms.html">terms</a>. Minors need guardian permission.</p>
 </form>
 </div></div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body></html>
