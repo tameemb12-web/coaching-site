@@ -267,3 +267,32 @@ body.consent-lock{overflow:hidden}
 .about-card:hover .about-icon{transform:rotateY(360deg) scale(1.06)}
 @media(max-width:760px){.about-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.about-card{animation:none}.about-card:hover .about-icon{transform:none}}
+
+/* v11 links orbit */
+.orbit-hint{color:#9aa3ae;margin-top:8px}
+.orbit{position:relative;width:min(700px,94vw);height:700px;margin:18px auto 0}
+.orbit-ring{position:absolute;inset:96px;border:1.5px dashed rgba(192,132,252,.45);border-radius:50%;box-shadow:0 0 60px rgba(192,132,252,.14) inset,0 0 40px rgba(103,232,249,.08);animation:ringSpin 50s linear infinite}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+.orbit-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:196px;padding:20px 14px;text-align:center;border-radius:28px;background:linear-gradient(165deg,rgba(192,132,252,.18),rgba(10,14,22,.82));border:1px solid rgba(192,132,252,.5);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 50px rgba(192,132,252,.22);z-index:2}
+.orbit-center img{width:104px;height:104px;border-radius:22px;image-rendering:pixelated;display:block;margin:0 auto 10px}
+.orbit-center strong{display:block;font-size:22px}.orbit-center span{color:#c4b5fd;font-size:13px}
+.linkgrid.orbit-grid{position:absolute;inset:0;display:block;margin:0;animation:orbitSpin 38s linear infinite;z-index:3}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.orbit .link-card{--r:252px;position:absolute;left:50%;top:50%;width:178px;padding:16px 12px 14px;animation:orbitCard 38s linear infinite!important}
+.orbit .link-card:nth-child(1){--a:0deg}.orbit .link-card:nth-child(2){--a:60deg}.orbit .link-card:nth-child(3){--a:120deg}
+.orbit .link-card:nth-child(4){--a:180deg}.orbit .link-card:nth-child(5){--a:240deg}.orbit .link-card:nth-child(6){--a:300deg}
+@keyframes orbitCard{from{transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1)) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1)) rotate(-360deg)}}
+.orbit:hover .orbit-grid,.orbit:focus-within .orbit-grid,.orbit:hover .link-card,.orbit:focus-within .link-card,.orbit:hover .orbit-ring{animation-play-state:paused!important}
+.orbit .link-card:hover{border-color:#c084fc;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 34px rgba(192,132,252,.35);z-index:5}
+.orbit .logo3d{width:62px;height:62px;margin-bottom:8px}.orbit .logo3d.ig svg{width:50px;height:50px}
+.orbit .link-card strong{font-size:16px}.orbit .link-card span{font-size:12px}.orbit .link-url{font-size:11px!important}
+@media(max-width:900px){.orbit{height:640px}.orbit-ring{inset:82px}.orbit .link-card{--r:228px;width:162px}}
+@media(max-width:760px){
+ .orbit{width:100%;height:auto;margin-top:22px}.orbit-ring,.orbit-center{display:none}
+ .linkgrid.orbit-grid{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px;animation:none}
+ .orbit .link-card{position:static;width:auto;padding:20px 12px;animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) both!important}
+ .orbit-hint{display:none}
+}
+@media(max-width:420px){.linkgrid.orbit-grid{grid-template-columns:1fr 1fr}.orbit .link-card{padding:16px 8px}.orbit .logo3d{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){.orbit-ring,.linkgrid.orbit-grid,.orbit .link-card{animation:none!important}.orbit .link-card{transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1))}}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){.orbit .link-card{transform:none}}

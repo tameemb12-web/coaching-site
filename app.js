@@ -6,14 +6,14 @@ function ac(){if(muted)return null;try{if(!ctx)ctx=new(window.AudioContext||wind
 function tone(f0,f1,dur,type,vol,delay){var c=ac();if(!c)return;var t=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(f1,1),t+dur);g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.02)}
 function noise(dur,f0,f1,vol,type){var c=ac();if(!c)return;var t=c.currentTime,len=Math.floor(c.sampleRate*dur),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);var s=c.createBufferSource();s.buffer=buf;var f=c.createBiquadFilter();f.type=type||'bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(Math.max(f1,1),t+dur);var g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(c.destination);s.start(t)}
 function play(name){if(muted)return;
- if(name==='click'){noise(.045,1900,900,.10);tone(620,420,.05,'triangle',.035)}
- else if(name==='tab'){tone(520,780,.11,'sine',.06);tone(780,1040,.1,'sine',.04,.05)}
- else if(name==='whoosh'){noise(.28,420,2400,.11,'bandpass')}
- else if(name==='hover'){var n=performance.now();if(n-lastHover<140)return;lastHover=n;tone(880,990,.045,'sine',.012)}
- else if(name==='ding'){tone(880,660,.28,'sine',.13);tone(1320,990,.2,'sine',.05,.02)}
- else if(name==='open'){tone(440,880,.16,'triangle',.07);noise(.12,700,1800,.04)}
- else if(name==='success'){[660,880,1100,1320].forEach(function(f,i){tone(f,f,.16,'sine',.07,i*.07)})}
- else if(name==='error'){tone(220,160,.18,'square',.045)}
+ if(name==='click'){noise(.05,2100,950,.30);tone(660,440,.06,'triangle',.14);tone(1180,900,.035,'sine',.05)}
+ else if(name==='tab'){tone(520,780,.11,'sine',.14);tone(780,1040,.1,'sine',.09,.05)}
+ else if(name==='whoosh'){noise(.28,420,2400,.24,'bandpass')}
+ else if(name==='hover'){var n=performance.now();if(n-lastHover<140)return;lastHover=n;tone(880,990,.045,'sine',.03)}
+ else if(name==='ding'){tone(880,660,.28,'sine',.22);tone(1320,990,.2,'sine',.09,.02)}
+ else if(name==='open'){tone(440,880,.16,'triangle',.15);noise(.12,700,1800,.10)}
+ else if(name==='success'){[660,880,1100,1320].forEach(function(f,i){tone(f,f,.16,'sine',.14,i*.07)})}
+ else if(name==='error'){tone(220,160,.18,'square',.09)}
 }
 function syncBtn(){var b=document.getElementById('soundToggle');if(b){b.textContent=muted?'🔇':'🔊';b.setAttribute('aria-pressed',muted?'true':'false');b.setAttribute('aria-label',muted?'Unmute sound effects':'Mute sound effects');b.title=muted?'Sound effects off':'Sound effects on'}}
 function toggle(){muted=!muted;try{localStorage.setItem('aspect-sound',muted?'muted':'on')}catch(_){}syncBtn();if(!muted)play('success')}
