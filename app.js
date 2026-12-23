@@ -204,10 +204,16 @@ if(playBtn)playBtn.addEventListener('click',function(){sound('pop');animateRun()
 document.querySelectorAll('.donate-btn').forEach(function(b){b.addEventListener('click',function(){sound('success');if(!link){note.textContent='Donation checkout is being set up — check back soon.';return}var ref='support-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);window.location.href=link+(link.indexOf('?')>-1?'&':'?')+'client_reference_id='+encodeURIComponent(ref)})});
 })();
 
-// Live total views: 1 load/refresh = 1 view, anonymous, disclosed in privacy/cookies
+// Live total views: each device counts once per 12 hours (localStorage timestamp), anonymous, disclosed in privacy/cookies
 (function(){var el=document.getElementById('viewCount');if(!el)return;var shown=0;
 function animate(to){var from=shown,start=Date.now();function step(){var p=Math.min(1,(Date.now()-start)/800);shown=Math.round(from+(to-from)*p);el.textContent=shown.toLocaleString();if(p<1)requestAnimationFrame(step)}step()}
-fetch('https://blockmate-pjvm.onrender.com/view',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:'coaching'})}).then(function(r){return r.json()}).then(function(d){animate(d.total_views)}).catch(function(){el.textContent='—'});
+var KEY='aspectViewCountedAt',WINDOW=12*60*60*1000,last=0;
+try{last=parseInt(localStorage.getItem(KEY)||'0',10)||0}catch(e){}
+if(!last||Date.now()-last>WINDOW){
+fetch('https://blockmate-pjvm.onrender.com/view',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:'coaching'})}).then(function(r){return r.json()}).then(function(d){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}animate(d.total_views)}).catch(function(){el.textContent='—'});
+}else{
+fetch('https://blockmate-pjvm.onrender.com/views-total').then(function(r){return r.json()}).then(function(d){animate(d.total_views)}).catch(function(){el.textContent='—'});
+}
 setInterval(function(){fetch('https://blockmate-pjvm.onrender.com/views-total').then(function(r){return r.json()}).then(function(d){if(d.total_views!==shown)animate(d.total_views)}).catch(function(){})},10000);
 })();
 
