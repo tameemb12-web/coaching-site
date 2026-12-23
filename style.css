@@ -296,3 +296,6 @@ body.consent-lock{overflow:hidden}
 @media(max-width:420px){.linkgrid.orbit-grid{grid-template-columns:1fr 1fr}.orbit .link-card{padding:16px 8px}.orbit .logo3d{width:56px;height:56px}}
 @media(prefers-reduced-motion:reduce){.orbit-ring,.linkgrid.orbit-grid,.orbit .link-card{animation:none!important}.orbit .link-card{transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1))}}
 @media(max-width:760px) and (prefers-reduced-motion:reduce){.orbit .link-card{transform:none}}
+
+.music-toggle.off{opacity:.45;filter:grayscale(1)}
+.music-toggle{margin-right:8px}
