@@ -387,3 +387,9 @@ details{padding:22px 26px;margin-top:16px}
 .goal-fineprint{margin-top:28px;font-size:12.5px;line-height:1.7;color:#7f8896;text-align:center}
 .goal-fineprint a{color:#aeb6c2}
 @media(max-width:760px){.panel{padding:40px 0 48px}.goal-card{padding:34px 24px 30px;margin-top:30px}.goal-head{margin-bottom:108px}.donate-row{grid-template-columns:1fr 1fr}.card,.plan{padding:26px}}
+
+/* v19 privacy choice hierarchy: Accept primary, Decline kept small for valid consent */
+#cookieBanner .cookie-actions{flex-direction:column;align-items:center;gap:12px;margin-top:8px}
+#cookieAccept{width:100%;min-height:60px;font-size:17px;font-weight:900;background:linear-gradient(135deg,#22d3ee,#4ade80);color:#04150a;border:0;box-shadow:0 14px 36px rgba(74,222,128,.35)}
+#cookieDecline{min-height:36px;padding:7px 16px;font-size:13px;font-weight:600;background:transparent;color:#8b93a1;border:1px solid rgba(255,255,255,.14);box-shadow:none}
+#cookieDecline:hover{color:#fff;border-color:rgba(255,255,255,.35)}
