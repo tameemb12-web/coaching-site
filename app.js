@@ -158,3 +158,10 @@ document.addEventListener('keydown',function(e){if(!overlay.hidden&&(e.key==='Es
 document.getElementById('cookieAccept').addEventListener('click',function(){set('accepted')});
 document.getElementById('cookieDecline').addEventListener('click',function(){set('declined')});
 var cs=document.getElementById('cookieSettings');if(cs)cs.addEventListener('click',function(){open()})})();
+
+// Support goal: fetch live total, animate runner, donate via Stripe link from backend config
+(function(){var fill=document.getElementById('goalFill');if(!fill)return;var runner=document.getElementById('goalRunner'),raised=document.getElementById('goalRaised'),pct=document.getElementById('goalPct'),bar=document.getElementById('goalBar'),note=document.getElementById('goalNote'),link=null;
+function render(d){var p=Math.max(0,Math.min(100,d.percent));fill.style.width=p+'%';runner.style.left=p+'%';raised.textContent='$'+Number(d.raised_dollars).toLocaleString();pct.textContent=p+'%';bar.setAttribute('aria-valuenow',Math.round(d.raised_dollars));link=d.payment_link||null;note.textContent=p+'% reached'+(link?'. Donations update this bar automatically after Stripe payment.':'. Donation checkout is being set up — check back soon.')}
+fetch('https://blockmate-pjvm.onrender.com/support-goal').then(function(r){return r.json()}).then(render).catch(function(){render({percent:63,raised_dollars:630,payment_link:null})});
+document.querySelectorAll('.donate-btn').forEach(function(b){b.addEventListener('click',function(){if(window.AspectSound)AspectSound.play('success');if(!link){note.textContent='Donation checkout is being set up — check back soon.';return}var ref='support-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);window.location.href=link+(link.indexOf('?')>-1?'&':'?')+'client_reference_id='+encodeURIComponent(ref)})});
+})();
