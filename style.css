@@ -409,3 +409,20 @@ details{padding:22px 26px;margin-top:16px}
 .gamemode-note{margin-top:10px}
 @media(max-width:640px){.gamemodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}.gamemode-chip{min-height:52px;padding:12px 10px;font-size:15px}.gamemode-chip:last-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.panel.active .gamemode-chip{animation:none!important}.gamemode-chip .gm-logo{transition:none}.gamemode-chip:hover .gm-logo{transform:none}}
+
+/* v22 booking form: date/time chips, no email field */
+.field-label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px;color:#c3c9d4}
+.field-hint{font-weight:500;color:#8b95a5}
+.chip-grid{display:grid;gap:8px}
+.date-chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+.time-chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pick-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:8px 4px;border-radius:14px;border:1px solid rgba(103,232,249,.28);background:linear-gradient(165deg,rgba(34,211,238,.08),rgba(255,255,255,.02));color:#e2f5fb;font:inherit;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s,background .18s}
+.pick-chip .pc-top{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8fd8ea}
+.pick-chip .pc-main{font-size:15px;font-weight:800;line-height:1.15}
+.pick-chip:hover{transform:translateY(-2px);border-color:#22d3ee;box-shadow:0 10px 24px rgba(34,211,238,.16)}
+.pick-chip:active{transform:scale(.96)}
+.pick-chip.selected{background:linear-gradient(135deg,#22d3ee,#67e8f9);color:#06202a;border-color:#a5f3fc;box-shadow:0 12px 28px rgba(34,211,238,.32)}
+.pick-chip.selected .pc-top{color:#0b4a5c}
+.pick-summary{min-height:20px;margin:10px 0 0;font-size:13.5px;font-weight:700;color:#a5f3fc}
+@media(max-width:640px){.date-chips,.time-chips{grid-template-columns:repeat(3,minmax(0,1fr))}.pick-chip{min-height:50px}}
+@media(prefers-reduced-motion:reduce){.pick-chip{transition:none}.pick-chip:hover{transform:none}}

@@ -8,7 +8,7 @@
 <meta property="og:description" content="One-on-one Minecraft PvP coaching, Blockmate, and everything Aspect in one place.">
 <meta property="og:image" content="https://callmeaspect.net/aspect.png?v=15">
 <meta property="og:url" content="https://callmeaspect.net/">
-<link rel="icon" href="aspect.png?v=15"><link rel="apple-touch-icon" href="aspect.png?v=15"><link rel="stylesheet" href="style.css?v=21">
+<link rel="icon" href="aspect.png?v=15"><link rel="apple-touch-icon" href="aspect.png?v=15"><link rel="stylesheet" href="style.css?v=22">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CallMeAspect","url":"https://callmeaspect.net/","author":{"@type":"Person","name":"Aspect","sameAs":["https://www.youtube.com/@CallMeAspectOfficial","https://www.instagram.com/callmeaspect_","https://www.instagram.com/blockmate.ai"]}}</script>
 </head><body>
 <div id="bookingCodeBadge" role="status"><span class="tag">Your booking code</span><div class="bc-code" style="font-weight:800;font-size:19px"></div><div class="muted" style="font-size:13px">Screenshot this code and send it in your Discord #support ticket.</div></div>
@@ -150,10 +150,12 @@
 <h2 id="modalTitle" style="font-size:28px">Book coaching</h2><p class="muted" id="modalPlan"></p>
 <form id="bookingForm">
 <label for="f-username">Minecraft username</label><input id="f-username" autocomplete="off">
-<label for="f-discord">Discord username</label><input id="f-discord" autocomplete="off">
-<label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email">
-<label for="f-date">Preferred date</label><input id="f-date" type="date">
-<label for="f-time">Preferred time (Central)</label><input id="f-time" type="time">
+<label for="f-discord">Discord username <span class="field-hint">— main contact, session is confirmed here</span></label><input id="f-discord" autocomplete="off" placeholder="your Discord username">
+<span class="field-label" id="dateLabel">Preferred date</span>
+<div class="chip-grid date-chips" id="dateChips" role="group" aria-labelledby="dateLabel"></div>
+<span class="field-label" id="timeLabel">Preferred time (Central)</span>
+<div class="chip-grid time-chips" id="timeChips" role="group" aria-labelledby="timeLabel"></div>
+<p class="pick-summary" id="pickSummary" aria-live="polite"></p>
 <label for="f-gamemode">Gamemode</label><select id="f-gamemode"><option value="">Select…</option><option>Sword</option><option>Axe</option><option>UHC</option><option>Diamond SMP</option><option>CPvP</option><option>Mace</option><option>Spear + Mace</option><option>Pot</option><option>Neth Pot</option></select>
 <label for="f-region">Region</label><select id="f-region"><option value="">Select…</option><option>North America</option><option>Europe</option><option>Asia</option><option>Oceania</option><option>South America</option><option>Other</option></select>
 <label for="f-notes">Practice notes (optional)</label><textarea id="f-notes" rows="3"></textarea>
@@ -162,5 +164,5 @@
 <p class="muted" style="font-size:13px;margin-top:12px">Payments are handled by Stripe. By booking you agree to the <a href="policy.html">policy</a>, <a href="privacy.html">privacy policy</a> and <a href="terms.html">terms</a>. Minors need guardian permission.</p>
 </form>
 </div></div>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body></html>

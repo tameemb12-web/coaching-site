@@ -43,9 +43,7 @@ input{width:100%;background:#07090d;border:1px solid rgba(255,255,255,.25);borde
   <a class="btn btn-ghost" href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener">Open the Discord</a>
   <p id="status"></p>
   <div id="lookup" style="display:none">
-    <p>Code not showing? Enter the email you booked with:</p>
-    <input id="emailInput" type="email" placeholder="you@example.com" autocomplete="email">
-    <button type="button" class="btn" id="lookupBtn">Find my code</button>
+    <p>Code not showing on this device? Send your Stripe receipt in a Discord #support ticket and we'll confirm your session there.</p>
   </div>
 </div>
 <script>
@@ -54,7 +52,6 @@ input{width:100%;background:#07090d;border:1px solid rgba(255,255,255,.25);borde
   var saved=null;
   try{saved=JSON.parse(localStorage.getItem('coachingBooking')||'null');}catch(_){}
   var bookingId=params.get('booking_id')||(saved&&saved.booking_id)||'';
-  var email=params.get('email')||(saved&&saved.email)||'';
   var codeBox=document.getElementById('codeBox'),status=document.getElementById('status'),
       copyBtn=document.getElementById('copyBtn'),lookup=document.getElementById('lookup'),tries=0,code='';
   if(saved&&saved.plan)document.getElementById('planLine').textContent='Payment received for '+saved.plan+'. Here\'s your booking code:';
@@ -76,9 +73,9 @@ input{width:100%;background:#07090d;border:1px solid rgba(255,255,255,.25);borde
     if(prev&&prev.code&&prev.expires&&Date.now()<prev.expires)badge(prev.code);
     else if(prev)localStorage.removeItem('coachingCode');}catch(_){}
   function poll(){
-    if(!bookingId||!email){codeBox.textContent='—';lookup.style.display='block';
-      status.textContent='We could not find your booking on this device. Enter your booking email below, or send your Stripe receipt in a Discord #support ticket.';return;}
-    fetch('https://blockmate-pjvm.onrender.com/coaching-code?booking_id='+encodeURIComponent(bookingId)+'&email='+encodeURIComponent(email))
+    if(!bookingId){codeBox.textContent='—';lookup.style.display='block';
+      status.textContent='We could not find your booking on this device. Send your Stripe receipt in a Discord #support ticket.';return;}
+    fetch('https://blockmate-pjvm.onrender.com/coaching-code?booking_id='+encodeURIComponent(bookingId))
     .then(function(r){return r.json();})
     .then(function(j){
       if(j.code){show(j.code);return;}
@@ -91,9 +88,6 @@ input{width:100%;background:#07090d;border:1px solid rgba(255,255,255,.25);borde
   copyBtn.addEventListener('click',function(){
     if(navigator.clipboard)navigator.clipboard.writeText(code);
     copyBtn.textContent='Copied ✓';setTimeout(function(){copyBtn.textContent='Copy code';},2000);
-  });
-  document.getElementById('lookupBtn').addEventListener('click',function(){
-    email=document.getElementById('emailInput').value.trim();tries=0;poll();
   });
   poll();
 })();

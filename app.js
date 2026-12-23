@@ -137,17 +137,42 @@ window.addEventListener('hashchange',function(){show(location.hash.slice(1),fals
 window.addEventListener('popstate',function(){show(location.hash.slice(1),false)});
 show(location.hash.slice(1)||'home',false)})();
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}var io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});els.forEach(e=>io.observe(e))})();
-(function(){var modal=document.getElementById('bookingModal');if(!modal)return;var form=document.getElementById('bookingForm'),planLabel=document.getElementById('modalPlan'),err=document.getElementById('formError'),dateInput=document.getElementById('f-date'),currentPlan='',currentLink='';dateInput.min=new Date().toISOString().slice(0,10);
+(function(){var modal=document.getElementById('bookingModal');if(!modal)return;
+var form=document.getElementById('bookingForm'),planLabel=document.getElementById('modalPlan'),err=document.getElementById('formError'),summary=document.getElementById('pickSummary'),currentPlan='',currentLink='',selectedDate='',selectedDateLabel='',selectedTime='',selectedTimeLabel='';
+function pop(){window.AspectSound&&AspectSound.play('pop')}
+function updateSummary(){summary.textContent=(selectedDateLabel&&selectedTimeLabel)?(selectedDateLabel+' · '+selectedTimeLabel+' Central — confirmed in Discord'):''}
+/* Date chips: next 7 days (Central), tap one — no date typing */
+(function(){var wrap=document.getElementById('dateChips');if(!wrap)return;
+var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+var y=+parts.find(function(x){return x.type==='year'}).value,m=+parts.find(function(x){return x.type==='month'}).value,d=+parts.find(function(x){return x.type==='day'}).value;
+for(var i=0;i<7;i++){var dt=new Date(Date.UTC(y,m-1,d+i,12));
+var value=dt.toISOString().slice(0,10);
+var top=i===0?'Today':i===1?'Tomorrow':dt.toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'});
+var main=dt.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+var label=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
+var b=document.createElement('button');b.type='button';b.className='pick-chip';b.setAttribute('aria-pressed','false');
+b.innerHTML='<span class="pc-top">'+top+'</span><span class="pc-main">'+main+'</span>';
+(function(btn,val,lab){btn.addEventListener('click',function(){wrap.querySelectorAll('.pick-chip').forEach(function(c){c.classList.remove('selected');c.setAttribute('aria-pressed','false')});btn.classList.add('selected');btn.setAttribute('aria-pressed','true');selectedDate=val;selectedDateLabel=lab;pop();updateSummary()})})(b,value,label);
+wrap.appendChild(b)}})();
+/* Time chips: simple Central times, tap one — no --:-- typing */
+(function(){var wrap=document.getElementById('timeChips');if(!wrap)return;
+for(var mins=15*60;mins<=20*60+30;mins+=30){var h=Math.floor(mins/60),mm=mins%60;
+var value=String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+var label=(h-12)+':'+String(mm).padStart(2,'0')+' PM';
+var b=document.createElement('button');b.type='button';b.className='pick-chip';b.setAttribute('aria-pressed','false');
+b.innerHTML='<span class="pc-main">'+label+'</span>';
+(function(btn,val,lab){btn.addEventListener('click',function(){wrap.querySelectorAll('.pick-chip').forEach(function(c){c.classList.remove('selected');c.setAttribute('aria-pressed','false')});btn.classList.add('selected');btn.setAttribute('aria-pressed','true');selectedTime=val;selectedTimeLabel=lab;pop();updateSummary()})})(b,value,label);
+wrap.appendChild(b)}})();
 function open(plan,link){currentPlan=plan;currentLink=link;planLabel.innerHTML='You selected <b>'+plan+'</b>. Add your details, then continue to secure checkout.';err.style.display='none';modal.classList.add('open');document.body.style.overflow='hidden';document.getElementById('f-username').focus()}
 function close(){modal.classList.remove('open');document.body.style.overflow=''}
 document.querySelectorAll('.book-btn').forEach(b=>b.addEventListener('click',()=>open(b.dataset.plan,b.dataset.link)));
 document.getElementById('modalClose').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-form.addEventListener('submit',function(e){e.preventDefault();var data={plan:currentPlan,username:document.getElementById('f-username').value.trim(),discord:document.getElementById('f-discord').value.trim(),email:document.getElementById('f-email').value.trim(),date:dateInput.value,time:document.getElementById('f-time').value,gamemode:document.getElementById('f-gamemode').value,region:document.getElementById('f-region').value,notes:document.getElementById('f-notes').value.trim(),_subject:'New coaching booking — '+currentPlan};
-var missing=[];if(!data.username)missing.push('Minecraft username');if(!data.discord)missing.push('Discord username');if(!data.email||data.email.indexOf('@')<1)missing.push('a valid email');var isSession=currentPlan.indexOf('Membership')<0&&currentPlan.indexOf('Add-on')<0;if(isSession&&!data.date)missing.push('preferred date');if(isSession&&!data.time)missing.push('preferred time');if(isSession&&!data.gamemode)missing.push('gamemode');if(isSession&&!data.region)missing.push('region');
+form.addEventListener('submit',function(e){e.preventDefault();var data={plan:currentPlan,username:document.getElementById('f-username').value.trim(),discord:document.getElementById('f-discord').value.trim(),date:selectedDate,time:selectedTime,gamemode:document.getElementById('f-gamemode').value,region:document.getElementById('f-region').value,notes:document.getElementById('f-notes').value.trim(),_subject:'New coaching booking — '+currentPlan};
+var missing=[];if(!data.username)missing.push('Minecraft username');if(!data.discord)missing.push('Discord username');var isSession=currentPlan.indexOf('Membership')<0&&currentPlan.indexOf('Add-on')<0;if(isSession&&!data.date)missing.push('a date (tap a day)');if(isSession&&!data.time)missing.push('a time (tap one)');if(isSession&&!data.gamemode)missing.push('gamemode');if(isSession&&!data.region)missing.push('region');
 if(missing.length){window.AspectSound&&AspectSound.play('error');err.textContent='Please fill in: '+missing.join(', ')+'.';err.style.display='block';return}
 var btn=document.getElementById('continueBtn');btn.disabled=true;btn.textContent='Saving your booking…';
-var fallback=function(){btn.textContent='Taking you to checkout…';var go=function(){window.location.href=currentLink+'?prefilled_email='+encodeURIComponent(data.email)};try{Promise.race([fetch('https://formsubmit.co/ajax/b587450a7ead60e110afaee21316ccbf',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),keepalive:true}),new Promise(r=>setTimeout(r,4000))]).then(go,go)}catch(_){go()}};
-fetch('https://blockmate-pjvm.onrender.com/coaching-booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw new Error('booking failed');return r.json()}).then(j=>{try{localStorage.setItem('coachingBooking',JSON.stringify({booking_id:j.booking_id,email:data.email,plan:currentPlan}))}catch(_){}window.AspectSound&&AspectSound.play('success');btn.textContent='Taking you to checkout…';setTimeout(function(){window.location.href=j.payment_link},260)}).catch(fallback)})})();
+var fallback=function(){btn.textContent='Taking you to checkout…';var go=function(){window.location.href=currentLink};try{Promise.race([fetch('https://formsubmit.co/ajax/b587450a7ead60e110afaee21316ccbf',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),keepalive:true}),new Promise(r=>setTimeout(r,4000))]).then(go,go)}catch(_){go()}};
+fetch('https://blockmate-pjvm.onrender.com/coaching-booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw new Error('booking failed');return r.json()}).then(j=>{try{localStorage.setItem('coachingBooking',JSON.stringify({booking_id:j.booking_id,plan:currentPlan}))}catch(_){}window.AspectSound&&AspectSound.play('success');btn.textContent='Taking you to checkout…';setTimeout(function(){window.location.href=j.payment_link},260)}).catch(fallback)})})();
 try{var prev=JSON.parse(localStorage.getItem('coachingCode')||'null');var badge=document.getElementById('bookingCodeBadge');if(badge&&prev&&prev.code&&prev.expires&&Date.now()<prev.expires){badge.querySelector('.bc-code').textContent=prev.code;badge.classList.add('show')}}catch(_){}
 (function(){var overlay=document.getElementById('cookieOverlay'),banner=document.getElementById('cookieBanner');if(!overlay||!banner)return;var KEY='aspect-cookie-consent-v2',err=document.getElementById('cookieError');
 function consent(){try{return localStorage.getItem(KEY)}catch(_){return null}}
