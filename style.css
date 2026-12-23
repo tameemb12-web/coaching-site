@@ -204,3 +204,41 @@ h1{font-size:44px}h2{font-size:32px}
 .tabs button{padding:8px 15px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.panel.active>.wrap,.panel.active .card,.panel.active .plan,.panel.active .linkgrid a,.panel.active details,.panel.active .stat,#cookieBanner{animation:none!important}}
+
+/* v7 arrows, 3D logos, blocking privacy modal, more animation */
+.slide-nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 0 2px}
+.slide-arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(103,232,249,.55);background:rgba(34,211,238,.1);color:#a5f3fc;font-size:20px;cursor:pointer;transition:transform .22s,background .22s,box-shadow .22s}
+.slide-arrow:hover{transform:translateY(-2px) scale(1.06);background:rgba(34,211,238,.22);box-shadow:0 12px 30px rgba(34,211,238,.25)}
+.slide-arrow:active{transform:scale(.94)}
+.slide-dots{display:flex;gap:8px}
+.slide-dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.22);transition:.3s}
+.slide-dots i.on{width:26px;background:linear-gradient(90deg,#8b7cff,#67e8f9)}
+@keyframes panelSlideR{from{opacity:0;transform:translateX(46px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes panelSlideL{from{opacity:0;transform:translateX(-46px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.panel.active.dir-r>.wrap{animation:panelSlideR .5s cubic-bezier(.2,.8,.2,1) both}
+.panel.active.dir-l>.wrap{animation:panelSlideL .5s cubic-bezier(.2,.8,.2,1) both}
+.photo{image-rendering:pixelated}
+.link-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;perspective:700px}
+.logo3d{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;margin-bottom:12px;color:#fff;transform-style:preserve-3d;animation:spin3d 7s ease-in-out infinite;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.logo3d svg{width:40px;height:40px;fill:currentColor}
+.logo3d.yt{background:linear-gradient(145deg,#ff3b30,#b3001b)}
+.logo3d.ig{background:linear-gradient(145deg,#22d3ee,#ee2a7b 55%,#6228d7)}
+.logo3d.dc{background:linear-gradient(145deg,#7289ff,#4752c4)}
+.logo3d.bm{background:linear-gradient(145deg,#4ade80,#15803d)}
+.logo3d.coach{background:linear-gradient(145deg,#67e8f9,#0e7490)}
+@keyframes spin3d{0%,100%{transform:rotateY(-16deg) rotateX(6deg) translateY(0)}50%{transform:rotateY(16deg) rotateX(-6deg) translateY(-6px)}}
+.link-card:hover .logo3d{animation:spinFull .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes spinFull{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+.link-url{font-size:13px!important;color:#67e8f9!important;word-break:break-all}
+#cookieOverlay{position:fixed;inset:0;z-index:200;background:rgba(2,4,10,.78);backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px}
+#cookieOverlay[hidden]{display:none}
+#cookieBanner{position:static;left:auto;right:auto;bottom:auto;width:min(560px,100%);flex-direction:column;align-items:stretch;text-align:center;border-color:rgba(103,232,249,.6);animation:modalPop .45s cubic-bezier(.2,1.4,.3,1) both}
+#cookieBanner .cookie-actions{justify-content:center}
+#cookieBanner .cookie-actions .btn{flex:1}
+#cookieError{color:#fca5a5!important;font-weight:700;margin-top:12px!important}
+#cookieBanner.shake{animation:shakeRed .5s ease both;border-color:rgba(248,113,113,.9);box-shadow:0 0 0 1px rgba(248,113,113,.6),0 30px 80px rgba(220,38,38,.35)}
+@keyframes modalPop{from{opacity:0;transform:scale(.9) translateY(22px)}to{opacity:1;transform:none}}
+@keyframes shakeRed{0%,100%{transform:translateX(0)}15%{transform:translateX(-12px)}30%{transform:translateX(11px)}45%{transform:translateX(-8px)}60%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+body.consent-lock{overflow:hidden}
+@media(max-width:760px){.slide-arrow{width:42px;height:42px}.logo3d{width:64px;height:64px}.logo3d svg{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.logo3d,.link-card:hover .logo3d,#cookieBanner,#cookieBanner.shake{animation:none!important}}
