@@ -426,3 +426,7 @@ details{padding:22px 26px;margin-top:16px}
 .pick-summary{min-height:20px;margin:10px 0 0;font-size:13.5px;font-weight:700;color:#a5f3fc}
 @media(max-width:640px){.date-chips,.time-chips{grid-template-columns:repeat(3,minmax(0,1fr))}.pick-chip{min-height:50px}}
 @media(prefers-reduced-motion:reduce){.pick-chip{transition:none}.pick-chip:hover{transform:none}}
+
+/* v23 coaching card: diamond sword logo */
+.logo3d.coach{background:linear-gradient(145deg,#082f3a,#0e7490 60%,#155e75);box-shadow:0 18px 40px rgba(34,211,238,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.logo3d.coach svg{width:50px;height:50px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
