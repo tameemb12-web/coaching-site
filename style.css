@@ -318,3 +318,5 @@ body.consent-lock{overflow:hidden}
 .donate-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 @media(max-width:640px){.goal-stage{font-size:10px}.goal-head{font-size:17px}.donate-row .btn{flex:1 1 42%}}
 @media(prefers-reduced-motion:reduce){.goal-runner{animation:none}.goal-fill,.goal-runner{transition:none}}
+
+.view-stat b{color:#4ade80}

@@ -151,7 +151,7 @@ function ding(){if(window.AspectSound)AspectSound.play('ding')}
 function open(){overlay.hidden=false;document.body.classList.add('consent-lock');var a=document.getElementById('cookieAccept');if(a)a.focus()}
 function close(){overlay.hidden=true;document.body.classList.remove('consent-lock')}
 function warn(){banner.classList.remove('shake');void banner.offsetWidth;banner.classList.add('shake');if(err)err.hidden=false;ding();setTimeout(function(){banner.classList.remove('shake')},650)}
-function set(v){try{localStorage.setItem(KEY,v)}catch(_){}if(err)err.hidden=true;close();if(v==='accepted'){try{if(window.fetch&&!window.__aspectVisitCounted){window.__aspectVisitCounted=true;fetch('https://blockmate-pjvm.onrender.com/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:'coaching'})}).catch(function(){})}}catch(_){}}}
+function set(v){try{localStorage.setItem(KEY,v)}catch(_){}if(err)err.hidden=true;close();}
 open(); /* every page load/refresh, per owner request */
 overlay.addEventListener('click',function(e){if(e.target===overlay)warn()});
 document.addEventListener('keydown',function(e){if(!overlay.hidden&&(e.key==='Escape'||e.key==='Tab'&&false)){e.preventDefault();warn()}});
@@ -164,4 +164,11 @@ var cs=document.getElementById('cookieSettings');if(cs)cs.addEventListener('clic
 function render(d){var p=Math.max(0,Math.min(100,d.percent));fill.style.width=p+'%';runner.style.left=p+'%';raised.textContent='$'+Number(d.raised_dollars).toLocaleString();pct.textContent=p+'%';bar.setAttribute('aria-valuenow',Math.round(d.raised_dollars));link=d.payment_link||null;note.textContent=p+'% reached'+(link?'. Donations update this bar automatically after Stripe payment.':'. Donation checkout is being set up — check back soon.')}
 fetch('https://blockmate-pjvm.onrender.com/support-goal').then(function(r){return r.json()}).then(render).catch(function(){render({percent:63,raised_dollars:630,payment_link:null})});
 document.querySelectorAll('.donate-btn').forEach(function(b){b.addEventListener('click',function(){if(window.AspectSound)AspectSound.play('success');if(!link){note.textContent='Donation checkout is being set up — check back soon.';return}var ref='support-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);window.location.href=link+(link.indexOf('?')>-1?'&':'?')+'client_reference_id='+encodeURIComponent(ref)})});
+})();
+
+// Live total views: 1 load/refresh = 1 view, anonymous, disclosed in privacy/cookies
+(function(){var el=document.getElementById('viewCount');if(!el)return;var shown=0;
+function animate(to){var from=shown,start=Date.now();function step(){var p=Math.min(1,(Date.now()-start)/800);shown=Math.round(from+(to-from)*p);el.textContent=shown.toLocaleString();if(p<1)requestAnimationFrame(step)}step()}
+fetch('https://blockmate-pjvm.onrender.com/view',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:'coaching'})}).then(function(r){return r.json()}).then(function(d){animate(d.total_views)}).catch(function(){el.textContent='—'});
+setInterval(function(){fetch('https://blockmate-pjvm.onrender.com/views-total').then(function(r){return r.json()}).then(function(d){if(d.total_views!==shown)animate(d.total_views)}).catch(function(){})},10000);
 })();
