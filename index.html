@@ -8,14 +8,14 @@
 <meta property="og:description" content="One-on-one Minecraft PvP coaching, Blockmate, and everything Aspect in one place.">
 <meta property="og:image" content="https://callmeaspect.net/aspect.png">
 <meta property="og:url" content="https://callmeaspect.net/">
-<link rel="icon" href="aspect.png"><link rel="stylesheet" href="style.css?v=7">
+<link rel="icon" href="aspect.png"><link rel="stylesheet" href="style.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CallMeAspect","url":"https://callmeaspect.net/","author":{"@type":"Person","name":"Aspect","sameAs":["https://www.youtube.com/@CallMeAspectOfficial","https://www.instagram.com/callmeaspect_","https://www.instagram.com/blockmate.ai"]}}</script>
 </head><body>
 <div id="bookingCodeBadge" role="status"><span class="tag">Your booking code</span><div class="bc-code" style="font-weight:800;font-size:19px"></div><div class="muted" style="font-size:13px">Screenshot this code and send it in your Discord #support ticket.</div></div>
 
 <header><div class="wrap"><nav>
 <a class="brand" href="#home" data-tab-link="home">CALLME<span>ASPECT</span></a>
-<a class="btn primary" href="#coaching" data-tab-link="coaching" style="--accent:#22d3ee">Book coaching</a>
+<span class="nav-actions"><button type="button" id="soundToggle" class="sound-toggle" aria-label="Mute sound effects" aria-pressed="false" title="Sound effects on/off">🔊</button><a class="btn primary" href="#coaching" data-tab-link="coaching" style="--accent:#22d3ee">Book coaching</a></span>
 </nav></div></header>
 
 <div class="tabbar"><div class="wrap">
@@ -27,40 +27,38 @@
 <button type="button" role="tab" id="tab-links" data-tab="links" aria-controls="panel-links" aria-selected="false" tabindex="-1">Links</button>
 <button type="button" role="tab" id="tab-faq" data-tab="faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1">FAQ</button>
 </div></div></div>
-<div class="slide-nav" aria-label="Slide navigation">
-<button type="button" id="slidePrev" class="slide-arrow" aria-label="Previous slide">&#8592;</button>
+<button type="button" id="slidePrev" class="slide-arrow side-arrow left" aria-label="Previous slide">&#8592;</button>
+<button type="button" id="slideNext" class="slide-arrow side-arrow right" aria-label="Next slide">&#8594;</button>
 <div class="slide-dots" id="slideDots" aria-hidden="true"></div>
-<button type="button" id="slideNext" class="slide-arrow" aria-label="Next slide">&#8594;</button>
-</div>
 
 <main>
 <section class="hero panel active" id="panel-home" role="tabpanel" aria-labelledby="tab-home" data-panel="home"><div class="wrap"><div class="hero-grid">
 <div class="panel-anim">
 <div class="eyebrow">PvP Coach · Startup Founder</div>
 <h1>CallMeAspect.</h1>
-<p class="lead">PvP coach. Startup founder. The name behind Blockmate. I have personally coached <strong>457 players</strong> how to stop throwing fights and start winning them — and now I am building the AI that joins your Minecraft world like a real player. Coach by day, founder building the future of Minecraft by night.</p>
+<p class="lead">PvP coach. Startup founder. The name behind Blockmate. I have personally coached <strong>457+ players</strong> how to stop throwing fights and start winning them — and now I am building the AI that joins your Minecraft world like a real player. Coach by day, founder building the future of Minecraft by night.</p>
 <div class="actions"><a class="btn primary" href="#coaching" data-tab-link="coaching">Book coaching</a><a class="btn" href="#blockmate" data-tab-link="blockmate">See Blockmate</a></div>
 <div class="stats">
-<div class="stat"><b>457</b><span>people coached</span></div>
+<div class="stat"><b>457+</b><span>people coached</span></div>
 <div class="stat"><b>1-on-1</b><span>every session</span></div>
 <div class="stat"><b>4</b><span>gamemodes coached</span></div>
 </div>
 </div>
-<div class="photo-card"><img class="photo" src="aspect.png?v=7" width="220" height="220" alt="Aspect"><div class="photo-cap"><strong>Aspect</strong><span>PvP Coach · Founder</span></div></div>
+<div class="photo-card"><img class="photo" src="aspect.png?v=8" width="220" height="220" alt="Aspect"><div class="photo-cap"><strong>Aspect</strong><span>PvP Coach · Founder</span></div></div>
 </div></div></section>
 
 <section class="about panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" data-panel="about" hidden><div class="wrap">
 <div class="eyebrow">About</div><h2>Who is Aspect?</h2>
-<p class="lead">I'm Aspect — PvP coach, content creator, and startup founder. I turned coaching 457 players into a mission: teach people how to actually win, then build Blockmate, the AI teammate changing how Minecraft is played. Diamond SMP, Diamond Pot, Neth Pot, Spear + Mace — if it is a fight, I coach it. If it is the future, I am building it.</p>
+<p class="lead">I'm Aspect — PvP coach, content creator, and startup founder. I turned coaching 457+ players into a mission: teach people how to actually win, then build Blockmate, the AI teammate changing how Minecraft is played. Diamond SMP, Diamond Pot, Neth Pot, Spear + Mace — if it is a fight, I coach it. If it is the future, I am building it.</p>
 <div class="grid">
-<div class="card"><span class="tag">Coach</span><h3>PvP coach</h3><p>457 people personally coached. One-on-one sessions and VOD reviews focused on the habits actually costing you fights.</p></div>
+<div class="card"><span class="tag">Coach</span><h3>PvP coach</h3><p>457+ people personally coached. One-on-one sessions and VOD reviews focused on the habits actually costing you fights.</p></div>
 <div class="card"><span class="tag">Founder</span><h3>Startup founder</h3><p>Building Blockmate, an AI companion that joins Minecraft servers like a real player — no download, no mod.</p></div>
 <div class="card"><span class="tag">Creator</span><h3>Content creator</h3><p>PvP clips and coaching content on Instagram and YouTube. Fresh win clips coming soon.</p></div>
 </div></div></section>
 
 <section class="coaching panel" id="panel-coaching" role="tabpanel" aria-labelledby="tab-coaching" data-panel="coaching" hidden><div class="wrap">
 <div class="eyebrow">Coaching</div><h2>Train with Aspect. One on one.</h2>
-<p class="lead">457 people personally coached. Your gamemode, your fights, your mistakes — reviewed directly with me.</p>
+<p class="lead">457+ people personally coached. Your gamemode, your fights, your mistakes — reviewed directly with me.</p>
 <p class="muted" style="margin-top:10px">Diamond SMP · Diamond Pot · Neth Pot · Spear + Mace · Weekdays after 3 PM Central · Book here, pay with Stripe, screenshot your booking code, confirm in Discord #support.</p>
 <div class="plans">
 <div class="plan"><span class="tag">Live</span><h3>30 Minutes</h3><div class="price">$9</div><ul><li>One-on-one live session</li><li>Focused fight breakdown</li><li>Practice plan to take away</li></ul><button class="btn book-btn" data-plan="30 Minute PvP Coaching — $9" data-link="https://buy.stripe.com/9B6bJ02Mq2as7ZV5pPgYU04">Book 30 minutes</button></div>
@@ -83,10 +81,10 @@
 <section class="links panel" id="panel-links" role="tabpanel" aria-labelledby="tab-links" data-panel="links" hidden><div class="wrap">
 <div class="eyebrow">Links</div><h2>Find Aspect</h2>
 <div class="linkgrid">
-<a class="link-card" href="https://www.youtube.com/@CallMeAspectOfficial" target="_blank" rel="noopener"><span class="logo3d yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.6 1 1.9.2 7.5.3 7.5.3s4.6 0 7.7-.3c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.8 15.1V8.4l6.2 3.4-6.2 3.3z"/></svg></span><strong>YouTube</strong><span>@CallMeAspectOfficial</span><span class="link-url">youtube.com/@CallMeAspectOfficial</span></a>
-<a class="link-card" href="https://www.instagram.com/callmeaspect_" target="_blank" rel="noopener"><span class="logo3d ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg></span><strong>Instagram</strong><span>@callmeaspect_</span><span class="link-url">instagram.com/callmeaspect_</span></a>
-<a class="link-card" href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener"><span class="logo3d dc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.4a18 18 0 0 1 4.6 2.3 15.6 15.6 0 0 0-13.6 0A18 18 0 0 1 10.8 3.4L10.6 3a19.8 19.8 0 0 0-4.9 1.5A20.4 20.4 0 0 0 .2 18.1a19.9 19.9 0 0 0 6 3l.5-.7a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l.5.7a19.8 19.8 0 0 0 6-3A20.3 20.3 0 0 0 20.3 4.4zM8 15.3c-1.2 0-2.1-1-2.1-2.3S6.8 10.7 8 10.7s2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3zm8 0c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3z"/></svg></span><strong>Discord</strong><span>Aspect's Army — support in #support</span><span class="link-url">discord.gg/9p4qhTwK93</span></a>
-<a class="link-card" href="https://playblockmate.com" target="_blank" rel="noopener"><span class="logo3d bm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5zm0 2.3L5 8l7 3.8L19 8l-7-3.7zM5 9.7v6.1l6 3.3v-6.2L5 9.7zm14 0-6 3.2v6.2l6-3.3V9.7z"/></svg></span><strong>Blockmate</strong><span>AI that joins your world</span><span class="link-url">playblockmate.com</span></a>
+<a class="link-card" href="https://www.youtube.com/@CallMeAspectOfficial" target="_blank" rel="noopener"><span class="logo3d yt" aria-hidden="true"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="4.5" fill="#FF0000"/><path d="M11.2 5.6v8.8L19 10z" fill="#fff"/></svg></span><strong>YouTube</strong><span>@CallMeAspectOfficial</span><span class="link-url">youtube.com/@CallMeAspectOfficial</span></a>
+<a class="link-card" href="https://www.instagram.com/callmeaspect_" target="_blank" rel="noopener"><span class="logo3d ig" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg2)"/><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.25" fill="#fff"/></svg></span><strong>Instagram</strong><span>@callmeaspect_</span><span class="link-url">instagram.com/callmeaspect_</span></a>
+<a class="link-card" href="https://discord.gg/9p4qhTwK93" target="_blank" rel="noopener"><span class="logo3d dc" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0A13.8 13.8 0 0 0 8.6 2.86a19.8 19.8 0 0 0-4.93 1.51A20.4 20.4 0 0 0 .18 18.06a19.9 19.9 0 0 0 6.03 3.03c.24-.33.47-.67.68-1.02a12.9 12.9 0 0 1-2.06-1.05c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.34 0c.16.13.33.26.5.38-.65.42-1.34.77-2.06 1.05.21.35.44.69.68 1.02a19.9 19.9 0 0 0 6.03-3.03 20.4 20.4 0 0 0-3.5-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg></span><strong>Discord</strong><span>Aspect's Army — support in #support</span><span class="link-url">discord.gg/9p4qhTwK93</span></a>
+<a class="link-card" href="https://playblockmate.com" target="_blank" rel="noopener"><span class="logo3d bm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 21 6.8 12 11.8 3 6.8z" fill="#86efac"/><path d="M3 6.8 12 11.8v10.4L3 17.2z" fill="#22c55e"/><path d="M21 6.8 12 11.8v10.4l9-5z" fill="#15803d"/><circle cx="8.6" cy="13.2" r="1.15" fill="#052e16"/><circle cx="15.4" cy="13.2" r="1.15" fill="#052e16"/></svg></span><strong>Blockmate</strong><span>AI that joins your world</span><span class="link-url">playblockmate.com</span></a>
 <a class="link-card" href="https://www.instagram.com/blockmate.ai" target="_blank" rel="noopener"><span class="logo3d ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg></span><strong>Blockmate Instagram</strong><span>@blockmate.ai</span><span class="link-url">instagram.com/blockmate.ai</span></a>
 <a class="link-card" href="#coaching" data-tab-link="coaching"><span class="logo3d coach" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1zm13.9-13.1 1.6-1.6a.6.6 0 0 0 0-.9l-2-2a.6.6 0 0 0-.9 0L15 4l2.9 2.9zM3 21h18v2H3v-2z" transform="translate(0,-1)"/></svg></span><strong>Coaching</strong><span>Book a one-on-one session</span><span class="link-url">callmeaspect.net/#coaching</span></a>
 </div></div></section>
@@ -139,5 +137,5 @@
 <p class="muted" style="font-size:13px;margin-top:12px">Payments are handled by Stripe. By booking you agree to the <a href="policy.html">policy</a>, <a href="privacy.html">privacy policy</a> and <a href="terms.html">terms</a>. Minors need guardian permission.</p>
 </form>
 </div></div>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body></html>
