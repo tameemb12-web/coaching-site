@@ -360,3 +360,30 @@ body.consent-lock{overflow:hidden}
 @keyframes swordSlash{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(-95deg)}}
 @media(max-width:640px){.goal-runner{width:54px;height:76px}.bobble{transform:translateX(-50%) scale(.88)}.goal-head{margin-bottom:94px}}
 @media(prefers-reduced-motion:reduce){.bobble,.b-head,.b-crown,.goal-runner.running .bobble,.goal-runner.running .b-head,.goal-runner.running .b-crown,.goal-runner.running .b-leg-l,.goal-runner.running .b-leg-r,.goal-runner.running .b-arm-l,.goal-runner.running .b-arm-r,.goal-runner.celebrate .bobble,.goal-runner.celebrate .b-arm-r{animation:none}}
+
+/* v18 clean spacious support + calmer slides */
+.panel{padding:64px 0 72px}
+.grid,.plans{margin-top:36px;gap:22px}
+.card,.plan{padding:32px}
+details{padding:22px 26px;margin-top:16px}
+.support{--accent:#4ade80;--glow:rgba(74,222,128,.18)}
+.support .wrap{max-width:920px}
+.support h2{margin-bottom:10px}
+.support .lead{font-size:18px}
+.goal-card{margin-top:40px;padding:48px 48px 40px;border-radius:28px;background:rgba(255,255,255,.03);border-color:rgba(74,222,128,.22);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.goal-head{font-size:19px;margin-bottom:118px}
+.goal-head strong{font-size:22px}
+.goal-head span{color:#aeb6c2}
+.goal-track{height:14px;margin:0 8px 54px}
+.goal-actions{margin-top:8px;gap:16px;min-height:52px}
+.goal-play{background:transparent;color:#86efac;border:1px solid rgba(74,222,128,.45);box-shadow:none;font-weight:800}
+.goal-play:hover{background:rgba(74,222,128,.12)}
+.goal-anim-status{font-size:13px;color:#9aa3ae;font-weight:600}
+.donate-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.donate-btn{width:100%;min-height:54px;padding:14px 10px;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.donate-btn.primary{background:linear-gradient(135deg,#22d3ee,#4ade80);color:#04150a;border-color:transparent;font-weight:900}
+.donate-btn:hover{border-color:#4ade80;color:#fff}
+.donate-btn.primary:hover{color:#04150a;filter:brightness(1.07)}
+.goal-fineprint{margin-top:28px;font-size:12.5px;line-height:1.7;color:#7f8896;text-align:center}
+.goal-fineprint a{color:#aeb6c2}
+@media(max-width:760px){.panel{padding:40px 0 48px}.goal-card{padding:34px 24px 30px;margin-top:30px}.goal-head{margin-bottom:108px}.donate-row{grid-template-columns:1fr 1fr}.card,.plan{padding:26px}}
