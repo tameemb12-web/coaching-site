@@ -320,3 +320,43 @@ body.consent-lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.goal-runner{animation:none}.goal-fill,.goal-runner{transition:none}}
 
 .view-stat b{color:#4ade80}
+
+/* Support bobblehead runner */
+.goal-head{margin-bottom:104px}
+.goal-track{margin-top:6px}
+.goal-runner{top:auto;bottom:10px;width:64px;height:88px;border-radius:0;transform:translateX(-50%);transition:left 1.2s cubic-bezier(.2,.8,.2,1);animation:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55));pointer-events:none;z-index:3}
+.goal-track.playing .goal-fill,.goal-track.playing .goal-runner{transition:none}
+.bobble{position:absolute;left:50%;bottom:8px;width:60px;height:80px;transform:translateX(-50%);transform-origin:50% 100%}
+.b-shadow{position:absolute;left:50%;bottom:0;width:42px;height:9px;border-radius:50%;background:rgba(0,0,0,.45);transform:translateX(-50%);filter:blur(2px)}
+.b-head{position:absolute;z-index:4;left:13px;top:9px;width:34px;height:31px;background:linear-gradient(145deg,#334155,#111827 55%,#020617);border:2px solid #020617;border-radius:5px;box-shadow:inset 5px 0 rgba(103,232,249,.18),inset -6px 0 rgba(0,0,0,.45);transform-origin:50% 100%;animation:headBobble 1.6s ease-in-out infinite}
+.b-crown{position:absolute;z-index:5;left:11px;top:0;width:38px;height:15px;background:linear-gradient(180deg,#ecfeff,#67e8f9 55%,#0891b2);clip-path:polygon(0 100%,0 35%,16% 35%,22% 0,38% 28%,50% 0,64% 28%,78% 0,84% 35%,100% 35%,100% 100%);filter:drop-shadow(0 2px 3px rgba(34,211,238,.65));animation:headBobble 1.6s ease-in-out infinite;transform-origin:50% 100%}
+.b-eye{position:absolute;top:13px;width:7px;height:5px;background:#a5f3fc;box-shadow:0 0 7px #22d3ee}.b-eye.l{left:6px}.b-eye.r{right:6px}
+.b-mouth{position:absolute;left:13px;bottom:5px;width:8px;height:3px;background:#020617}
+.b-torso{position:absolute;z-index:3;left:17px;top:40px;width:26px;height:23px;background:linear-gradient(90deg,#94a3b8,#f1f5f9 38%,#cbd5e1 62%,#64748b);border:2px solid #334155;border-radius:4px 4px 6px 6px;box-shadow:inset 0 7px rgba(255,255,255,.55),inset 0 -7px rgba(71,85,105,.45)}
+.b-core{position:absolute;left:9px;top:8px;width:6px;height:8px;background:#22d3ee;box-shadow:0 0 9px #22d3ee;clip-path:polygon(50% 0,100% 35%,50% 100%,0 35%)}
+.b-arm{position:absolute;z-index:2;top:41px;width:10px;height:25px;background:linear-gradient(180deg,#e2e8f0 0 55%,#1e293b 56%);border:2px solid #334155;border-radius:4px;transform-origin:50% 3px}
+.b-arm-l{left:8px;transform:rotate(10deg)}.b-arm-r{right:8px;transform:rotate(-12deg);z-index:5}
+.b-shield{position:absolute;left:-11px;top:8px;width:20px;height:27px;background:linear-gradient(90deg,#78716c,#d6d3d1 45%,#57534e);border:3px solid #44403c;border-radius:4px 4px 12px 12px;box-shadow:inset 0 0 0 3px rgba(34,211,238,.35);transform:rotate(5deg)}
+.b-shield::after{content:"";position:absolute;left:6px;top:5px;width:5px;height:13px;background:#22d3ee;clip-path:polygon(50% 0,100% 30%,50% 100%,0 30%)}
+.b-sword{position:absolute;right:-7px;top:-25px;width:6px;height:38px;background:linear-gradient(90deg,#94a3b8,#fff,#94a3b8);clip-path:polygon(50% 0,100% 18%,78% 78%,100% 78%,100% 88%,65% 88%,65% 100%,35% 100%,35% 88%,0 88%,0 78%,22% 78%,0 18%);transform:rotate(28deg);transform-origin:50% 90%;filter:drop-shadow(0 0 5px rgba(165,243,252,.8))}
+.b-leg{position:absolute;z-index:1;top:61px;width:11px;height:19px;background:linear-gradient(180deg,#172554 0 58%,#cbd5e1 59% 82%,#475569 83%);border:2px solid #020617;border-radius:3px;transform-origin:50% 2px}
+.b-leg-l{left:18px}.b-leg-r{right:18px}
+.goal-runner.running .bobble{animation:bodyRun .34s ease-in-out infinite alternate}
+.goal-runner.running .b-head,.goal-runner.running .b-crown{animation:headRun .34s ease-in-out infinite alternate}
+.goal-runner.running .b-leg-l{animation:legSwing .34s ease-in-out infinite alternate}
+.goal-runner.running .b-leg-r{animation:legSwing .34s ease-in-out infinite alternate-reverse}
+.goal-runner.running .b-arm-l{animation:armSwing .34s ease-in-out infinite alternate-reverse}
+.goal-runner.running .b-arm-r{animation:armSwing .34s ease-in-out infinite alternate}
+.goal-runner.celebrate .bobble{animation:dragonJump .48s ease-in-out 2}
+.goal-runner.celebrate .b-arm-r{animation:swordSlash .48s ease-in-out 2}
+.goal-stage{transition:color .25s,transform .25s}.goal-stage.passed{color:#86efac}.goal-stage.active{color:#fff;font-weight:900;transform:translateX(-50%) scale(1.18)}.goal-stage.dragon.active{transform:translateX(-92%) scale(1.18);color:#e9d5ff}
+.goal-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}.goal-play{background:linear-gradient(135deg,#22d3ee,#4ade80);color:#052e16;font-weight:900;border:0;box-shadow:0 10px 28px rgba(74,222,128,.35)}.goal-play:disabled{opacity:.65;cursor:wait}.goal-anim-status{color:#bbf7d0;font-size:14px;font-weight:700}
+@keyframes headBobble{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-1px)}}
+@keyframes bodyRun{from{transform:translateX(-50%) translateY(0) rotate(-2deg)}to{transform:translateX(-50%) translateY(-6px) rotate(2deg)}}
+@keyframes headRun{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-2px)}}
+@keyframes legSwing{from{transform:rotate(38deg)}to{transform:rotate(-38deg)}}
+@keyframes armSwing{from{transform:rotate(34deg)}to{transform:rotate(-34deg)}}
+@keyframes dragonJump{0%,100%{transform:translateX(-50%) translateY(0)}45%{transform:translateX(-50%) translateY(-16px) rotate(-4deg)}}
+@keyframes swordSlash{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(-95deg)}}
+@media(max-width:640px){.goal-runner{width:54px;height:76px}.bobble{transform:translateX(-50%) scale(.88)}.goal-head{margin-bottom:94px}}
+@media(prefers-reduced-motion:reduce){.bobble,.b-head,.b-crown,.goal-runner.running .bobble,.goal-runner.running .b-head,.goal-runner.running .b-crown,.goal-runner.running .b-leg-l,.goal-runner.running .b-leg-r,.goal-runner.running .b-arm-l,.goal-runner.running .b-arm-r,.goal-runner.celebrate .bobble,.goal-runner.celebrate .b-arm-r{animation:none}}

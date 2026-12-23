@@ -32,6 +32,10 @@ function play(name){if(muted)return;
  else if(name==='ding'){tone(880,880,.32,'sine',.20);tone(1318,1318,.24,'sine',.08,.015);tone(1760,1760,.14,'sine',.03,.03)}
  else if(name==='open'){mouseClick(.9,1.05);tone(523,784,.14,'triangle',.10,.03);tone(1046,1046,.1,'sine',.05,.09)}
  else if(name==='success'){mouseClick(.6,1.15);[659,880,1108,1318].forEach(function(f,i){tone(f,f,.18,'sine',.11,.03+i*.07)})}
+ else if(name==='step'){noise(.045,700,240,.10);tone(105,72,.055,'sine',.055)}
+ else if(name==='stage'){uiPop(1.15);tone(880,1174,.13,'triangle',.09,.04)}
+ else if(name==='slash'){noise(.18,3200,650,.22)}
+ else if(name==='dragon'){tone(196,65,.75,'sawtooth',.13);tone(98,49,.8,'triangle',.11,.05);noise(.55,900,180,.12,'bandpass',.03)}
  else if(name==='error'){tone(233,174,.2,'triangle',.14);tone(174,146,.22,'triangle',.10,.08)}
 }
 /* ---- lo-fi chill loop: Fmaj7 – Em7 – Dm7 – Cmaj7, 72bpm ---- */
@@ -159,11 +163,45 @@ document.getElementById('cookieAccept').addEventListener('click',function(){set(
 document.getElementById('cookieDecline').addEventListener('click',function(){set('declined')});
 var cs=document.getElementById('cookieSettings');if(cs)cs.addEventListener('click',function(){open()})})();
 
-// Support goal: fetch live total, animate runner, donate via Stripe link from backend config
-(function(){var fill=document.getElementById('goalFill');if(!fill)return;var runner=document.getElementById('goalRunner'),raised=document.getElementById('goalRaised'),pct=document.getElementById('goalPct'),bar=document.getElementById('goalBar'),note=document.getElementById('goalNote'),DEFAULT_LINK='https://buy.stripe.com/dRmdR872G6qIcgbf0pgYU0f',link=DEFAULT_LINK;
-function render(d){var p=Math.max(0,Math.min(100,d.percent));fill.style.width=p+'%';runner.style.left=p+'%';raised.textContent='$'+Number(d.raised_dollars).toLocaleString();pct.textContent=p+'%';bar.setAttribute('aria-valuenow',Math.round(d.raised_dollars));link=d.payment_link||DEFAULT_LINK;note.textContent=p+'% reached'+(link?'. Donations update this bar automatically after Stripe payment.':'. Donation checkout is being set up — check back soon.')}
-fetch('https://blockmate-pjvm.onrender.com/support-goal').then(function(r){return r.json()}).then(render).catch(function(){render({percent:63,raised_dollars:630,payment_link:'https://buy.stripe.com/dRmdR872G6qIcgbf0pgYU0f'})});
-document.querySelectorAll('.donate-btn').forEach(function(b){b.addEventListener('click',function(){if(window.AspectSound)AspectSound.play('success');if(!link){note.textContent='Donation checkout is being set up — check back soon.';return}var ref='support-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);window.location.href=link+(link.indexOf('?')>-1?'&':'?')+'client_reference_id='+encodeURIComponent(ref)})});
+// Support goal: fetch live total, bobblehead runner, play full run, donate via Stripe
+(function(){var fill=document.getElementById('goalFill');if(!fill)return;
+var runner=document.getElementById('goalRunner'),raised=document.getElementById('goalRaised'),pct=document.getElementById('goalPct'),bar=document.getElementById('goalBar'),note=document.getElementById('goalNote'),track=document.getElementById('goalBar'),playBtn=document.getElementById('goalPlay'),status=document.getElementById('goalAnimStatus'),stages=[].slice.call(document.querySelectorAll('.goal-stage')),DEFAULT_LINK='https://buy.stripe.com/dRmdR872G6qIcgbf0pgYU0f',link=DEFAULT_LINK,actual=63,playing=false;
+var stageNames=['Spawn','Village','Nether','Stronghold','Ender Dragon'],stageAt=[0,25,50,75,100];
+function paint(p,activeIdx){fill.style.width=p+'%';runner.style.left=p+'%';
+ stages.forEach(function(el,i){el.classList.toggle('passed',p>=stageAt[i]);el.classList.toggle('active',i===activeIdx)})}
+function render(d){actual=Math.max(0,Math.min(100,Number(d.percent)||0));
+ if(!playing)paint(actual,-1);
+ raised.textContent='$'+Number(d.raised_dollars).toLocaleString();pct.textContent=actual+'%';
+ bar.setAttribute('aria-valuenow',Math.round(d.raised_dollars));link=d.payment_link||DEFAULT_LINK;
+ note.textContent=actual+'% reached'+(link?'. Donations update this bar automatically after Stripe payment.':'. Donation checkout is being set up — check back soon.')}
+fetch('https://blockmate-pjvm.onrender.com/support-goal').then(function(r){return r.json()}).then(render).catch(function(){render({percent:63,raised_dollars:630,payment_link:DEFAULT_LINK})});
+function sound(n){if(window.AspectSound)AspectSound.play(n)}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function animateRun(){
+ if(playing)return;playing=true;playBtn.disabled=true;playBtn.textContent='▶ Running…';
+ track.classList.add('playing');runner.classList.remove('celebrate');runner.classList.add('running');
+ var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var runMs=reduced?900:5200,returnMs=reduced?350:1300,start=null,lastStep=-10,lastStage=-1;
+ function frame(now){if(!start)start=now;var t=Math.min(1,(now-start)/runMs),p=ease(t)*100;
+  var idx=0;stageAt.forEach(function(at,i){if(p>=at-1)idx=i});
+  paint(p,idx);status.textContent='🏃 '+stageNames[idx]+' — '+Math.round(p)+'%';
+  if(idx!==lastStage){lastStage=idx;if(idx>0)sound('stage')}
+  if(p-lastStep>=4&&t<1){lastStep=p;sound('step')}
+  if(t<1){requestAnimationFrame(frame);return}
+  /* dragon finale */
+  runner.classList.remove('running');runner.classList.add('celebrate');paint(100,4);
+  status.textContent='🐉 Ender Dragon reached!';sound('slash');setTimeout(function(){sound('dragon')},180);setTimeout(function(){sound('success')},650);
+  setTimeout(function(){runner.classList.remove('celebrate');runner.classList.add('running');sound('whoosh');
+   var rStart=null;function back(now2){if(!rStart)rStart=now2;var rt=Math.min(1,(now2-rStart)/returnMs),rp=100-(100-actual)*ease(rt);
+    paint(rp,-1);status.textContent='↩ Back to the real goal — '+Math.round(rp)+'%';
+    if(rt<1){requestAnimationFrame(back);return}
+    runner.classList.remove('running');track.classList.remove('playing');paint(actual,-1);
+    status.textContent='✅ Back at '+actual+'% — donate to move him for real';
+    playBtn.disabled=false;playBtn.textContent='▶ Play animation again';playing=false}
+   requestAnimationFrame(back)},reduced?500:1250)}
+ requestAnimationFrame(frame)}
+if(playBtn)playBtn.addEventListener('click',function(){sound('pop');animateRun()});
+document.querySelectorAll('.donate-btn').forEach(function(b){b.addEventListener('click',function(){sound('success');if(!link){note.textContent='Donation checkout is being set up — check back soon.';return}var ref='support-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);window.location.href=link+(link.indexOf('?')>-1?'&':'?')+'client_reference_id='+encodeURIComponent(ref)})});
 })();
 
 // Live total views: 1 load/refresh = 1 view, anonymous, disclosed in privacy/cookies
