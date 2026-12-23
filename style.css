@@ -299,3 +299,6 @@ body.consent-lock{overflow:hidden}
 
 .music-toggle.off{opacity:.45;filter:grayscale(1)}
 .music-toggle{margin-right:8px}
+
+/* v13 new PFP: smooth render, crisp scaling */
+.photo,.orbit-center img{image-rendering:auto}
