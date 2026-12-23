@@ -116,7 +116,7 @@ document.addEventListener('click',function(e){var el=e.target.closest('a,button,
  else if(el.classList.contains('book-btn'))play('open');
  else if(el.id==='cookieAccept'){play('success');musicStart()}
  else if(el.id==='cookieDecline'){play('click-soft');musicStart()}
- else if(el.classList.contains('link-card')||el.tagName==='SUMMARY')play('pop');
+ else if(el.classList.contains('link-card')||el.classList.contains('gamemode-chip')||el.tagName==='SUMMARY')play('pop');
  else if(el.classList.contains('btn'))play('click');
  else play('click-soft')});
 if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){
@@ -210,3 +210,9 @@ function animate(to){var from=shown,start=Date.now();function step(){var p=Math.
 fetch('https://blockmate-pjvm.onrender.com/view',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:'coaching'})}).then(function(r){return r.json()}).then(function(d){animate(d.total_views)}).catch(function(){el.textContent='—'});
 setInterval(function(){fetch('https://blockmate-pjvm.onrender.com/views-total').then(function(r){return r.json()}).then(function(d){if(d.total_views!==shown)animate(d.total_views)}).catch(function(){})},10000);
 })();
+
+
+/* coaching gamemode chips: select + carry into booking form */
+(function(){var chips=[].slice.call(document.querySelectorAll('.gamemode-chip'));if(!chips.length)return;var sel=document.getElementById('f-gamemode'),hint=document.getElementById('gamemodeHint');
+chips.forEach(function(chip){chip.addEventListener('click',function(){chips.forEach(function(c){c.classList.remove('selected');c.setAttribute('aria-pressed','false')});chip.classList.add('selected');chip.setAttribute('aria-pressed','true');if(sel)sel.value=chip.dataset.gamemode;if(hint)hint.textContent=chip.dataset.gamemode+' selected — now pick your plan below.'})});
+if(sel)sel.addEventListener('change',function(){chips.forEach(function(c){var on=c.dataset.gamemode===sel.value;c.classList.toggle('selected',on);c.setAttribute('aria-pressed',on?'true':'false')})})})();

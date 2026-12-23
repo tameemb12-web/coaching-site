@@ -393,3 +393,18 @@ details{padding:22px 26px;margin-top:16px}
 #cookieAccept{width:100%;min-height:60px;font-size:17px;font-weight:900;background:linear-gradient(135deg,#22d3ee,#4ade80);color:#04150a;border:0;box-shadow:0 14px 36px rgba(74,222,128,.35)}
 #cookieDecline{min-height:36px;padding:7px 16px;font-size:13px;font-weight:600;background:transparent;color:#8b93a1;border:1px solid rgba(255,255,255,.14);box-shadow:none}
 #cookieDecline:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+
+/* v20 coaching gamemode chips */
+.gamemodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:34px 0 16px;max-width:860px}
+.gamemode-chip{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:14px 18px;border-radius:999px;border:1px solid rgba(103,232,249,.28);background:linear-gradient(165deg,rgba(34,211,238,.10),rgba(255,255,255,.025));color:#e2f5fb;font:inherit;font-weight:800;font-size:16px;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s,background .22s}
+.gamemode-chip span{color:#67e8f9;font-size:18px;line-height:1}
+.gamemode-chip:hover{transform:translateY(-3px);border-color:#22d3ee;box-shadow:0 16px 38px rgba(34,211,238,.18)}
+.gamemode-chip:active{transform:scale(.97)}
+.gamemode-chip.selected{background:linear-gradient(135deg,#22d3ee,#67e8f9);color:#06202a;border-color:#a5f3fc;box-shadow:0 18px 44px rgba(34,211,238,.35)}
+.gamemode-chip.selected span{color:#06202a}
+.panel.active .gamemode-chip{animation:fadeUp .55s cubic-bezier(.2,.8,.2,1) both}
+.panel.active .gamemode-chip:nth-child(2){animation-delay:.05s}.panel.active .gamemode-chip:nth-child(3){animation-delay:.1s}.panel.active .gamemode-chip:nth-child(4){animation-delay:.15s}.panel.active .gamemode-chip:nth-child(5){animation-delay:.2s}.panel.active .gamemode-chip:nth-child(6){animation-delay:.25s}.panel.active .gamemode-chip:nth-child(7){animation-delay:.3s}.panel.active .gamemode-chip:nth-child(8){animation-delay:.35s}.panel.active .gamemode-chip:nth-child(9){animation-delay:.4s}
+.gamemode-hint{color:#a5f3fc;font-weight:700;margin:4px 0 0}
+.gamemode-note{margin-top:10px}
+@media(max-width:640px){.gamemodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}.gamemode-chip{min-height:52px;padding:12px 10px;font-size:15px}.gamemode-chip:last-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.panel.active .gamemode-chip{animation:none!important}}
